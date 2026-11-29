@@ -227,6 +227,26 @@ footer a { color:#f2b632; }
   .ad-card h3 { font-size:14px; }
   .side-ad-section .ad-card img { height:120px; }
 }
+
+/* IBINDI BICE BY'INKURU: SHARE, COMMENTS NA RELATED STORIES */
+.article-actions { display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;padding:13px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0; }
+.article-actions button,.article-actions a { display:inline-block;border:0;border-radius:6px;background:var(--navy);color:white;padding:8px 12px;font-size:13px;font-weight:bold;text-decoration:none; }
+.article-actions .share-whatsapp { background:#16834a; }
+.article-actions .share-facebook { background:#1877f2; }
+.article-actions .share-x { background:#111827; }
+.article-extra { margin-top:28px; }
+.article-extra h2 { color:var(--navy);font-size:22px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--gold); }
+.article-related-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.comment-form { display:grid;gap:10px;max-width:700px;margin:15px 0 22px; }
+.comment-form input,.comment-form textarea { width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:11px;font:inherit; }
+.comment-form textarea { min-height:110px;resize:vertical; }
+.comment-form button { justify-self:start;border:0;border-radius:6px;background:var(--navy);color:white;padding:10px 16px;font-weight:bold; }
+.comment-note { color:var(--muted);font-size:13px; }
+.comment-item { padding:13px 0;border-bottom:1px solid #e2e8f0; }
+.comment-item strong { color:var(--navy); }
+.comment-item p { margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere; }
+@media(max-width:540px) { .article-related-grid { grid-template-columns:1fr; } .article-actions button,.article-actions a { padding:8px 10px; } }
+
 </style>
 </head>
 
@@ -401,6 +421,7 @@ const categories = {
   amahanga:'Amakuru yo mu mahanga'
 };
 
+let supabaseClient = null;
 let allNews = [];
 let filteredNews = [];
 let activeCategory = 'all';
@@ -467,6 +488,10 @@ function categoryName(value) {
   return categories[normalizeCategory(value)] || 'Amakuru';
 }
 
+function articleURL(item) {
+  return 'article.html?id=' + encodeURIComponent(item.id);
+}
+
 function storySummary(item) {
   return item.summary || (item.body
     ? item.body.slice(0,150) + (item.body.length > 150 ? '…' : '')
@@ -476,12 +501,12 @@ function storySummary(item) {
 function storyCard(item) {
   return `
     <article class="news-card">
-      <a href="#article-${encodeURIComponent(item.id)}" data-open-article="${escapeHTML(item.id)}">
+      <a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">
         ${imageMarkup(item.image_url,item.title)}
       </a>
       <div class="news-card-body">
         <span class="category-tag">${escapeHTML(categoryName(item.category))}</span>
-        <h3><a href="#article-${encodeURIComponent(item.id)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h3>
+        <h3><a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h3>
         <p>${escapeHTML(storySummary(item))}</p>
         <div class="meta">${escapeHTML(dateText(item.created_at))}</div>
       </div>
@@ -502,7 +527,7 @@ function renderFeatured() {
     ${imageMarkup(item.image_url,item.title)}
     <div class="featured-content">
       <span class="pill">${escapeHTML(categoryName(item.category))}</span>
-      <h2><a href="#article-${encodeURIComponent(item.id)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h2>
+      <h2><a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h2>
       <p>${escapeHTML(storySummary(item))}</p>
       <div class="meta">${escapeHTML(dateText(item.created_at))}</div>
       <div class="hero-controls">
@@ -515,12 +540,12 @@ function renderFeatured() {
   const side = allNews.filter((_,i) => i !== featuredIndex).slice(0,2);
   sideStories.innerHTML = side.map(item => `
     <article class="side-story">
-      <a href="#article-${encodeURIComponent(item.id)}" data-open-article="${escapeHTML(item.id)}">
+      <a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">
         ${imageMarkup(item.image_url,item.title)}
       </a>
       <div>
         <span class="category-tag">${escapeHTML(categoryName(item.category))}</span>
-        <h3><a href="#article-${encodeURIComponent(item.id)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h3>
+        <h3><a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h3>
         <div class="meta">${escapeHTML(dateText(item.created_at))}</div>
       </div>
     </article>`).join('');
@@ -668,6 +693,21 @@ function openArticle(id) {
   $('articleView').classList.remove('hidden');
 
   const sourceUrl = safeURL(item.source_url);
+  const shareUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, 'article.html')
+    + '?id=' + encodeURIComponent(item.id);
+  const shareText = `${item.title} - ISANO KIGALI NEWS ${shareUrl}`;
+
+  const related = allNews
+    .filter(article => String(article.id) !== String(item.id)
+      && normalizeCategory(article.category) === normalizeCategory(item.category))
+    .slice(0,4);
+
+  const recent = allNews
+    .filter(article => String(article.id) !== String(item.id))
+    .slice(0,4);
+
+  const relatedItems = related.length ? related : recent;
+
   $('articleContent').innerHTML = `
     <span class="category-tag">${escapeHTML(categoryName(item.category))}</span>
     <h1>${escapeHTML(item.title)}</h1>
@@ -676,10 +716,160 @@ function openArticle(id) {
     ${item.summary ? `<p><strong>${escapeHTML(item.summary)}</strong></p>` : ''}
     <div class="article-body">${escapeHTML(item.body || item.summary || 'Nta bisobanuro birambuye byashyizweho.')}</div>
     ${sourceUrl ? `<p>Inkomoko: <a href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.source || 'Soma ku rubuga rw’inkomoko')}</a></p>` : ''}
+
+    <div class="article-actions" aria-label="Sangiza iyi nkuru">
+      <button type="button" id="nativeShareButton">Sangiza inkuru</button>
+      <a class="share-whatsapp" href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="share-x" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(item.title)}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener noreferrer">X</a>
+      <button type="button" id="copyArticleLink">Koporora link</button>
+    </div>
+
+    <section class="article-extra">
+      <h2>Izindi nkuru wakunda</h2>
+      <div class="news-grid article-related-grid">
+        ${relatedItems.map(storyCard).join('') || '<p>Nta zindi nkuru ziraboneka.</p>'}
+      </div>
+    </section>
+
+    <section class="article-extra" id="commentsSection">
+      <h2>Ibitekerezo by'abasomyi</h2>
+      <div id="commentsList" class="comment-list"><p class="comment-note">Turimo kuzana ibitekerezo...</p></div>
+      <form id="commentForm" class="comment-form">
+        <input id="commentName" type="text" maxlength="80" placeholder="Amazina yawe" required>
+        <textarea id="commentText" maxlength="2000" placeholder="Andika igitekerezo cyawe..." required></textarea>
+        <button type="submit">Ohereza igitekerezo</button>
+        <p class="comment-note">Igitekerezo cyawe kizagaragara nyuma yo kwemezwa n'ubuyobozi bwa ISANO KIGALI NEWS.</p>
+      </form>
+    </section>
+
+    <section class="article-extra">
+      <h2>Amakuru aheruka</h2>
+      <div class="news-grid article-related-grid">
+        ${recent.map(storyCard).join('') || '<p>Nta makuru mashya arahari.</p>'}
+      </div>
+    </section>
   `;
 
-  history.replaceState(null,'','#article-' + encodeURIComponent(item.id));
+  document.title = `${item.title} | ISANO KIGALI NEWS`;
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.setAttribute('content', String(item.summary || item.title).slice(0,160));
+
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    document.head.appendChild(canonical);
+  }
+  canonical.href = shareUrl;
+
+  history.replaceState(null,'',shareUrl);
   window.scrollTo({top:0,behavior:'smooth'});
+
+  $('nativeShareButton').addEventListener('click', async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({title:item.title,text:item.summary || item.title,url:shareUrl});
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        alert('Link y’iyi nkuru yakoporowe.');
+      } else {
+        alert('Koporora iyi link muri address bar kugira ngo uyisangize abandi.');
+      }
+    } catch (error) {
+      if (error && error.name !== 'AbortError') console.error('Share error:',error);
+    }
+  });
+
+  $('copyArticleLink').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      alert('Link y’iyi nkuru yakoporowe.');
+    } catch {
+      prompt('Koporora link y’iyi nkuru:',shareUrl);
+    }
+  });
+
+  loadArticleComments(item);
+  $('commentForm').addEventListener('submit', submitArticleComment);
+}
+
+async function loadArticleComments(item) {
+  const list = $('commentsList');
+  if (!list || !supabaseClient) return;
+
+  try {
+    const {data,error} = await supabaseClient
+      .from('comments')
+      .select('id,name,content,created_at')
+      .eq('news_id',String(item.id))
+      .eq('status','approved')
+      .order('created_at',{ascending:false})
+      .limit(50);
+
+    if (error) throw error;
+
+    if (!data || !data.length) {
+      list.innerHTML = '<p class="comment-note">Nta bitekerezo byemejwe biratangazwa kuri iyi nkuru. Ba uwa mbere utanga igitekerezo.</p>';
+      return;
+    }
+
+    list.innerHTML = data.map(comment => `
+      <article class="comment-item">
+        <strong>${escapeHTML(comment.name)}</strong>
+        <div class="meta">${escapeHTML(dateText(comment.created_at))}</div>
+        <p>${escapeHTML(comment.content)}</p>
+      </article>
+    `).join('');
+  } catch (error) {
+    console.error('Comments load error:',error);
+    list.innerHTML = '<p class="comment-note">Ibitekerezo ntibyashoboye kuzana ubu. Ongera ugerageze nyuma.</p>';
+  }
+}
+
+async function submitArticleComment(event) {
+  event.preventDefault();
+
+  const name = $('commentName').value.trim();
+  const content = $('commentText').value.trim();
+  const params = new URLSearchParams(window.location.search);
+  const articleId = params.get('id') || decodeURIComponent((window.location.hash || '').replace('#article-',''));
+
+  if (!name || !content || !articleId) {
+    alert('Uzuza amazina n’igitekerezo cyawe.');
+    return;
+  }
+
+  if (!supabaseClient) {
+    alert('Ntibishobotse kohereza igitekerezo ubu. Ongera ugerageze.');
+    return;
+  }
+
+  const submitButton = $('commentForm').querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Ohereza...';
+
+  try {
+    const {error} = await supabaseClient
+      .from('comments')
+      .insert({
+        news_id:String(articleId),
+        name:name,
+        content:content,
+        status:'pending'
+      });
+
+    if (error) throw error;
+
+    $('commentForm').reset();
+    alert('Urakoze! Igitekerezo cyawe cyakiriwe. Kizagaragara nyuma yo kwemezwa.');
+  } catch (error) {
+    console.error('Comment submit error:',error);
+    alert('Igitekerezo nticyoherejwe. Reba niba warashyizeho comments table muri Supabase.');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Ohereza igitekerezo';
+  }
 }
 
 function showAdvertisement(index) {
@@ -777,7 +967,7 @@ async function loadAdvertisements(client) {
 
 function renderRecent() {
   $('recentLinks').innerHTML = allNews.slice(0,6).map(item => `
-    <a class="side-link" href="#article-${encodeURIComponent(item.id)}" data-open-article="${escapeHTML(item.id)}">
+    <a class="side-link" href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">
       ${escapeHTML(item.title)}
       <div class="meta">${escapeHTML(dateText(item.created_at))}</div>
     </a>`).join('') || '<p>Nta makuru mashya arahari.</p>';
@@ -814,8 +1004,11 @@ async function loadNews(client) {
     applyFilters();
     startCarousel();
 
+    const articleId = new URLSearchParams(window.location.search).get('id');
     const hash = window.location.hash || '';
-    if (hash.startsWith('#article-')) {
+    if (articleId) {
+      openArticle(articleId);
+    } else if (hash.startsWith('#article-')) {
       try { openArticle(decodeURIComponent(hash.slice('#article-'.length))); } catch {}
     }
   } catch (error) {
@@ -842,9 +1035,14 @@ document.addEventListener('click',event => {
 });
 
 $('backButton').addEventListener('click',() => {
+  if (window.location.pathname.endsWith('/article.html')) {
+    window.location.href = './';
+    return;
+  }
   $('articleView').classList.add('hidden');
   $('homeView').classList.remove('hidden');
   history.replaceState(null,'',window.location.pathname);
+  document.title = 'ISANO KIGALI NEWS | Amakuru agezweho';
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
@@ -877,6 +1075,7 @@ async function startSite() {
   }
 
   const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  supabaseClient = client;
 
   await Promise.allSettled([
     loadAdvertisements(client),
