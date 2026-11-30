@@ -1,527 +1,993 @@
+
 <!DOCTYPE html>
 <html lang="rw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ISANO KIGALI NEWS Admin Dashboard">
-  <title>Admin Dashboard | ISANO KIGALI NEWS</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 18px; font-family: Arial, sans-serif; background: #f1f5f9; color: #172033; line-height: 1.6; }
-    .container { max-width: 1000px; margin: auto; }
-    header { background: #123b70; color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
-    header h1 { margin: 0; } header p { margin-bottom: 0; }
-    section { background: white; padding: 22px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 3px 12px #0000000c; }
-    h2 { color: #123b70; margin-top: 0; }
-    label { display: block; font-weight: bold; margin: 12px 0 5px; }
-    input:not([type="checkbox"]):not([type="file"]), textarea, select { display: block; width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; background: white; color: #172033; }
-    input[type="file"] { display: block; width: 100%; padding: 12px; border: 1px dashed #94a3b8; border-radius: 7px; background: #f8fafc; font: inherit; }
-    textarea { resize: vertical; } input[type="checkbox"] { width: 19px; height: 19px; }
-    button { padding: 11px 16px; margin: 5px 5px 5px 0; border: 0; border-radius: 7px; background: #123b70; color: white; font-size: 15px; cursor: pointer; }
-    button:hover { background: #205493; } button:disabled { opacity: .55; cursor: not-allowed; }
-    .secondary { background: #64748b; } .danger { background: #b91c1c; } .success { background: #166534; }
-    .help { color: #64748b; font-size: 14px; }
-    #status { padding: 12px; background: #f8fafc; border-radius: 7px; overflow-wrap: anywhere; }
-    .hidden { display: none !important; } .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px; }
-    .tabs button { margin: 0; } .row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; } .row label { margin: 0; }
-    .item { border: 1px solid #e2e8f0; border-radius: 9px; padding: 14px; margin: 12px 0; overflow-wrap: anywhere; }
-    .item img { display: block; width: 100%; max-width: 260px; max-height: 180px; object-fit: contain; margin: 8px 0; background: #f8fafc; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; background: #e2e8f0; font-size: 13px; }
-    .active-badge { background: #dcfce7; color: #166534; } .inactive-badge { background: #fee2e2; color: #991b1b; }
-    #newsImagePreview { display: block; max-width: 100%; max-height: 320px; object-fit: contain; margin: 10px 0; border-radius: 8px; background: #f8fafc; }
-    .news-tools { display:grid; grid-template-columns: 2fr 1fr; gap:10px; margin:12px 0; }
-    .meta { color:#64748b; font-size:13px; margin:6px 0; }
-    @media (max-width:600px) { .news-tools { grid-template-columns:1fr; } }
-    @media (max-width: 600px) { body { padding: 9px; } section { padding: 15px; } button { max-width: 100%; } .tabs button { flex: 1 1 40%; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ISANO KIGALI NEWS Admin Dashboard">
+<title>Admin Dashboard | ISANO KIGALI NEWS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033;line-height:1.6}
+.container{max-width:1000px;margin:auto}
+header{background:#123b70;color:white;padding:24px;border-radius:12px;margin-bottom:20px}
+section{background:white;padding:22px;margin-bottom:20px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+h2{color:#123b70;margin-top:0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input:not([type=checkbox]):not([type=file]),textarea,select{display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white;color:#172033}
+input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #94a3b8;border-radius:7px;background:#f8fafc}
+input[type=checkbox]{width:19px;height:19px}
+button{padding:11px 16px;margin:5px 5px 5px 0;border:0;border-radius:7px;background:#123b70;color:white;font-size:15px;cursor:pointer}
+button:hover{background:#205493}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#64748b}.danger{background:#b91c1c}.success{background:#166534}
+.help,.meta{color:#64748b;font-size:14px}
+#status{padding:12px;background:#f8fafc;border-radius:7px;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row label{margin:0}
+.item{border:1px solid #e2e8f0;border-radius:9px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.item img{width:100%;max-width:240px;height:150px;object-fit:contain;margin:8px 0;background:#f8fafc}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;background:#e2e8f0;font-size:13px}
+.active-badge{background:#dcfce7;color:#166534}
+.inactive-badge{background:#fee2e2;color:#991b1b}
+.news-tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:12px 0}
+.gallery{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.photo{width:145px;border:1px solid #cbd5e1;border-radius:8px;padding:7px;overflow-wrap:anywhere}
+.photo img{width:100%;height:100px;object-fit:contain;background:#f8fafc}
+.photo button{font-size:12px;padding:7px}
+@media(max-width:600px){body{padding:9px}section{padding:15px}.news-tools{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="container">
-  <header><h1>ISANO KIGALI NEWS</h1><p>Admin Dashboard — Gucunga amakuru n'amatangazo</p></header>
-  <section>
-    <h2>Kwinjira muri Admin</h2>
-    <label for="email">Email ya Admin</label><input id="email" type="email" autocomplete="username" placeholder="Email yawe">
-    <label for="password">Ijambo ry'ibanga</label><input id="password" type="password" autocomplete="current-password" placeholder="Ijambo ry'ibanga">
-    <button id="login" type="button">Injira</button><button id="logout" type="button" class="secondary">Sohoka</button>
-    <p id="status" role="status" aria-live="polite">Banza winjire nka Admin.</p>
-  </section>
-  <div id="dashboard" class="hidden">
-    <section><h2>Ibikorwa bya Admin</h2><div class="tabs"><button type="button" data-tab="newsPanel">Inkuru</button><button type="button" data-tab="adsPanel">Amatangazo</button></div><p class="help">Hitamo igice ushaka gukoresha.</p></section>
-    <section id="newsPanel">
-      <h2 id="newsFormHeading">Kongeramo inkuru nshya</h2>
-      <form id="newsForm">
-        <input type="hidden" id="newsId">
-        <label for="newsTitle">Umutwe w'inkuru *</label><input id="newsTitle" required maxlength="250">
-        <label for="category">Icyiciro *</label>
-        <select id="category" required>
-          <option value="amakuru">Amakuru</option><option value="ikoranabuhanga">Ikoranabuhanga</option><option value="uburezi">Uburezi</option><option value="ubuzima">Ubuzima</option><option value="ubukungu">Ubukungu</option><option value="siporo">Siporo</option><option value="imibereho">Imibereho</option><option value="amahanga">Amakuru yo mu mahanga</option>
-        </select>
-        <label for="summary">Incamake</label><textarea id="summary" rows="3"></textarea>
-        <label for="newsBody">Inkuru yose *</label><textarea id="newsBody" rows="9" required></textarea>
-        <label for="newsImageFile">Hitamo ifoto yo muri mudasobwa</label>
-        <input id="newsImageFile" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif">
-        <p class="help">Ifoto igomba kuba JPG, PNG, WEBP cyangwa GIF kandi ntirenze 5 MB.</p>
-        <div id="imagePreviewBox" class="hidden"><p><strong>Amafoto wahisemo:</strong></p><div id="newsImagePreviews" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
-        <label for="newsImage">Cyangwa URL y'ifoto isanzwe iri kuri internet</label><input id="newsImage" type="url" placeholder="https://example.com/image.jpg">
-        <p class="help">Nuhitamo ifoto muri mudasobwa, ni yo izakoreshwa aho gukoresha URL wanditse.</p>
-        <label for="source">Inkomoko y'inkuru</label><input id="source" maxlength="250">
-        <label for="sourceUrl">Link y'inkomoko</label><input id="sourceUrl" type="url" placeholder="https://example.com/article">
-        <div class="row" style="margin-top:15px"><input id="published" type="checkbox"><label for="published">Tangaza inkuru ako kanya</label></div>
-        <button id="saveNews" type="submit">Bika inkuru</button><button type="button" id="clearNews" class="secondary">Sukura form</button><button type="button" id="cancelNewsEdit" class="secondary hidden">Hagarika guhindura</button>
-      </form>
-      <hr style="margin:24px 0;border:0;border-top:1px solid #e2e8f0">
-      <h2>Inkuru zabitswe</h2>
-      <div class="news-tools">
-        <input id="newsSearch" type="search" placeholder="Shakisha umutwe cyangwa amagambo..." aria-label="Shakisha inkuru">
-        <select id="newsFilter" aria-label="Akayunguruzo k'inkuru"><option value="all">Inkuru zose</option><option value="published">Izo yatangajwe</option><option value="draft">Draft / izitaratangazwa</option></select>
-      </div>
-      <button type="button" id="refreshNews" class="secondary">Ongera urebe inkuru</button>
-      <div id="newsList" aria-live="polite">Inkuru zizagaragara hano nyuma yo kwinjira nka Admin.</div>
-    </section>
-    <section id="adsPanel" class="hidden">
-      <h2>Gucunga amatangazo</h2><p class="help">Uzuza amakuru y'itangazo. URL y'ifoto igomba kuba iboneka kuri internet.</p>
-      <form id="adForm">
-        <input type="hidden" id="adId">
-        <label for="adTitle">Umutwe w'itangazo *</label><input id="adTitle" required maxlength="250">
-        <label for="adImageFile">Hitamo ifoto y'itangazo muri mudasobwa</label>
-        <input id="adImageFile" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif">
-        <p class="help">JPG, PNG, WEBP cyangwa GIF; ntirenze 5 MB.</p>
-        <div id="adImagePreviewBox" class="hidden"><p><strong>Amafoto y’itangazo wahisemo:</strong></p><div id="adImagePreviews" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
-        <label for="adImage">Cyangwa URL y'ifoto iri kuri internet *</label><input id="adImage" type="url" placeholder="https://example.com/ad.jpg">
-        <label for="adTarget">Link izafunguka iyo bakanzeho *</label><input id="adTarget" type="url" required placeholder="https://example.com">
-        <div class="row" style="margin-top:15px"><input id="adActive" type="checkbox" checked><label for="adActive">Itangazo rikore</label></div>
-        <button id="saveAd" type="submit">Bika itangazo</button><button id="cancelEdit" type="button" class="secondary hidden">Hagarika guhindura</button><button id="refreshAds" type="button" class="secondary">Ongera urebe amatangazo</button>
-      </form>
-      <hr style="margin:24px 0;border:0;border-top:1px solid #e2e8f0"><h2>Amatangazo yabitswe</h2><div id="adsList">Kanda "Ongera urebe amatangazo".</div>
-    </section>
-  </div>
-  <p class="help">Koresha konti ya Admin yemerewe muri Supabase. Ntushyire secret key cyangwa service_role key muri iyi dosiye.</p>
+<header>
+<h1>ISANO KIGALI NEWS</h1>
+<p>Admin Dashboard — Gucunga amakuru n'amatangazo</p>
+</header>
+
+<section>
+<h2>Kwinjira muri Admin</h2>
+<label for="email">Email ya Admin</label>
+<input id="email" type="email" autocomplete="username" placeholder="Email yawe">
+<label for="password">Ijambo ry'ibanga</label>
+<input id="password" type="password" autocomplete="current-password">
+<button id="login" type="button">Injira</button>
+<button id="logout" type="button" class="secondary">Sohoka</button>
+<p id="status" role="status" aria-live="polite">Banza winjire nka Admin.</p>
+</section>
+
+<div id="dashboard" class="hidden">
+<section>
+<h2>Ibikorwa bya Admin</h2>
+<div class="tabs">
+<button type="button" data-tab="newsPanel">Inkuru</button>
+<button type="button" data-tab="adsPanel">Amatangazo</button>
 </div>
+</section>
+
+<section id="newsPanel">
+<h2 id="newsFormHeading">Kongeramo inkuru nshya</h2>
+<form id="newsForm">
+<input type="hidden" id="newsId">
+
+<label for="newsTitle">Umutwe w'inkuru *</label>
+<input id="newsTitle" required maxlength="250">
+
+<label for="category">Icyiciro *</label>
+<select id="category" required>
+<option value="amakuru">Amakuru</option>
+<option value="ikoranabuhanga">Ikoranabuhanga</option>
+<option value="uburezi">Uburezi</option>
+<option value="ubuzima">Ubuzima</option>
+<option value="ubukungu">Ubukungu</option>
+<option value="siporo">Siporo</option>
+<option value="imibereho">Imibereho</option>
+<option value="amahanga">Amakuru yo mu mahanga</option>
+</select>
+
+<label for="summary">Incamake</label>
+<textarea id="summary" rows="3"></textarea>
+
+<label for="newsBody">Inkuru yose *</label>
+<textarea id="newsBody" rows="9" required></textarea>
+
+<label for="newsImageFile">Hitamo amafoto yo muri mudasobwa</label>
+<input id="newsImageFile" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif">
+<p class="help">Ushobora guhitamo amafoto agera kuri 20. Buri foto ntirenze 5 MB.</p>
+<div id="newsImagePreviews" class="gallery"></div>
+
+<label for="newsImage">Cyangwa URL y'ifoto nyamukuru</label>
+<input id="newsImage" type="url" placeholder="https://example.com/image.jpg">
+
+<div id="existingNewsGallery" class="hidden">
+<h3>Amafoto asanzwe ari ku nkuru</h3>
+<p class="help">Ushobora gusiba ifoto imwe utasibye izindi cyangwa inkuru.</p>
+<div id="existingNewsPhotos" class="gallery"></div>
+</div>
+
+<label for="source">Inkomoko y'inkuru</label>
+<input id="source" maxlength="250">
+
+<label for="sourceUrl">Link y'inkomoko</label>
+<input id="sourceUrl" type="url" placeholder="https://example.com/article">
+
+<div class="row" style="margin-top:15px">
+<input id="published" type="checkbox">
+<label for="published">Tangaza inkuru ako kanya</label>
+</div>
+
+<button id="saveNews" type="submit">Bika inkuru</button>
+<button type="button" id="clearNews" class="secondary">Sukura form</button>
+<button type="button" id="cancelNewsEdit" class="secondary hidden">Hagarika guhindura</button>
+</form>
+
+<hr style="margin:24px 0;border:0;border-top:1px solid #e2e8f0">
+<h2>Inkuru zabitswe</h2>
+<div class="news-tools">
+<input id="newsSearch" type="search" placeholder="Shakisha inkuru...">
+<select id="newsFilter">
+<option value="all">Inkuru zose</option>
+<option value="published">Izo yatangajwe</option>
+<option value="draft">Draft / izitaratangazwa</option>
+</select>
+</div>
+<button type="button" id="refreshNews" class="secondary">Ongera urebe inkuru</button>
+<div id="newsList"></div>
+</section>
+
+<section id="adsPanel" class="hidden">
+<h2>Gucunga amatangazo</h2>
+<form id="adForm">
+<input type="hidden" id="adId">
+
+<label for="adTitle">Umutwe w'itangazo *</label>
+<input id="adTitle" required maxlength="250">
+
+<label for="adImageFile">Hitamo amafoto y'itangazo</label>
+<input id="adImageFile" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif">
+<p class="help">JPG, PNG, WEBP cyangwa GIF; ntarenze 5 MB kuri buri foto.</p>
+<div id="adImagePreviews" class="gallery"></div>
+
+<label for="adImage">Cyangwa URL y'ifoto nyamukuru *</label>
+<input id="adImage" type="url" placeholder="https://example.com/ad.jpg">
+
+<div id="existingAdGallery" class="hidden">
+<h3>Amafoto asanzwe ari ku tangazo</h3>
+<div id="existingAdPhotos" class="gallery"></div>
+</div>
+
+<label for="adTarget">Link izafunguka iyo bakanzeho *</label>
+<input id="adTarget" type="url" required placeholder="https://example.com">
+
+<div class="row" style="margin-top:15px">
+<input id="adActive" type="checkbox" checked>
+<label for="adActive">Itangazo rikore</label>
+</div>
+
+<button id="saveAd" type="submit">Bika itangazo</button>
+<button id="cancelEdit" type="button" class="secondary hidden">Hagarika guhindura</button>
+<button id="refreshAds" type="button" class="secondary">Ongera urebe amatangazo</button>
+</form>
+<hr style="margin:24px 0;border:0;border-top:1px solid #e2e8f0">
+<h2>Amatangazo yabitswe</h2>
+<div id="adsList"></div>
+</section>
+</div>
+
+<p class="help">Koresha konti ya Admin yemerewe muri Supabase. Ntushyire secret key cyangwa service_role key muri iyi dosiye.</p>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
-  'use strict';
-  const SUPABASE_URL = 'https://vnsgstwbsdqnyeqzuhyn.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_dkFWi_PDhKCxOXTsoaV_9w_T3oAoUvw';
-  const STORAGE_BUCKET = 'news-images';
-  const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-  const $ = id => document.getElementById(id);
-  const status = $('status');
-  const dashboard = $('dashboard');
-  const loginButton = $('login');
-  const logoutButton = $('logout');
-  const saveNewsButton = $('saveNews');
-  const saveAdButton = $('saveAd');
-  const newsList = $('newsList');
-  const newsImageFile = $('newsImageFile');
-  const adImageFile = $('adImageFile');
-  const adImagePreviews = $('adImagePreviews');
-  const adImagePreviewBox = $('adImagePreviewBox');
-  const newsImagePreviews = $('newsImagePreviews');
-  const imagePreviewBox = $('imagePreviewBox');
-  const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-  let client = null;
-  let adminVerified = false;
-  let busy = false;
-  let previewObjectUrls = [];
-  let adPreviewObjectUrls = [];
+'use strict';
 
-  function message(text) { status.textContent = text; }
-  function setDashboard(allowed) {
-    adminVerified = allowed;
-    dashboard.classList.toggle('hidden', !allowed);
-    saveNewsButton.disabled = !allowed;
-    saveAdButton.disabled = !allowed;
-  }
-  function safeUrl(value) {
-    if (!value) return false;
-    try { const url = new URL(value); return url.protocol === 'https:' || url.protocol === 'http:'; }
-    catch { return false; }
-  }
-  async function verifyAdmin() {
-    if (!client) return false;
-    try {
-      const { data: userData, error: userError } = await client.auth.getUser();
-      if (userError || !userData.user) { setDashboard(false); return false; }
-      const { data, error } = await client.rpc('is_site_admin');
-      const allowed = !error && data === true;
-      setDashboard(allowed);
-      return allowed;
-    } catch { setDashboard(false); return false; }
-  }
-  function requireAdmin() {
-    if (!adminVerified) { message('Banza winjire nka Admin wemerewe.'); return false; }
-    return true;
-  }
-  function clearPreview() {
-    previewObjectUrls.forEach(url => URL.revokeObjectURL(url));
-    previewObjectUrls = [];
-    newsImagePreviews.replaceChildren();
-    imagePreviewBox.classList.add('hidden');
-  }
-  function renderFilePreviews(input, container, box, urlList, label) {
-    urlList.forEach(url => URL.revokeObjectURL(url));
-    urlList.length = 0;
-    container.replaceChildren();
-    const files = Array.from(input.files || []);
-    if (!files.length) { box.classList.add('hidden'); return; }
-    if (files.length > 20) {
-      input.value = '';
-      box.classList.add('hidden');
-      message('Hitamo amafoto atarenze 20 icyarimwe.');
-      return;
-    }
-    for (const file of files) {
-      if (!ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_IMAGE_SIZE) {
-        input.value = '';
-        urlList.forEach(url => URL.revokeObjectURL(url));
-        urlList.length = 0;
-        container.replaceChildren();
-        box.classList.add('hidden');
-        message('Buri foto igomba kuba JPG, PNG, WEBP cyangwa GIF kandi itarengeje 5 MB.');
-        return;
-      }
-    }
-    for (const file of files) {
-      const url = URL.createObjectURL(file);
-      urlList.push(url);
-      const wrap = document.createElement('div');
-      wrap.style.cssText = 'width:130px;border:1px solid #cbd5e1;border-radius:8px;padding:6px;overflow-wrap:anywhere';
-      const img = document.createElement('img');
-      img.src = url; img.alt = label; img.style.cssText = 'width:100%;height:90px;object-fit:contain';
-      const name = document.createElement('small'); name.textContent = file.name;
-      wrap.append(img, name); container.append(wrap);
-    }
-    box.classList.remove('hidden');
-    message(files.length + ' amafoto yatoranyijwe.');
-  }
-  newsImageFile.addEventListener('change', () => renderFilePreviews(newsImageFile, newsImagePreviews, imagePreviewBox, previewObjectUrls, 'Ifoto y’inkuru'));
-  function clearAdPreview() {
-    adPreviewObjectUrls.forEach(url => URL.revokeObjectURL(url));
-    adPreviewObjectUrls = [];
-    adImagePreviews.replaceChildren();
-    adImagePreviewBox.classList.add('hidden');
-  }
-  adImageFile.addEventListener('change', () => renderFilePreviews(adImageFile, adImagePreviews, adImagePreviewBox, adPreviewObjectUrls, 'Ifoto y’itangazo'));
+const SUPABASE_URL = 'https://vnsgstwbsdqnyeqzuhyn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_dkFWi_PDhKCxOXTsoaV_9w_T3oAoUvw';
+const BUCKET = 'news-images';
+const MAX_SIZE = 5 * 1024 * 1024;
+const MAX_FILES = 20;
+const TYPES = ['image/jpeg','image/png','image/webp','image/gif'];
+const $ = id => document.getElementById(id);
 
-  if (!window.supabase) {
-    message('Supabase ntiyafungutse. Reba internet wongere ugerageze.');
-    loginButton.disabled = true;
+let client;
+let adminVerified = false;
+let busy = false;
+let cachedNews = [];
+let newsGallery = [];
+let adGallery = [];
+let newsPreviewUrls = [];
+let adPreviewUrls = [];
+
+const status = $('status');
+
+function message(text) {
+  status.textContent = text;
+}
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function safeUrl(value) {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function setDashboard(allowed) {
+  adminVerified = allowed;
+  $('dashboard').classList.toggle('hidden', !allowed);
+  $('saveNews').disabled = !allowed;
+  $('saveAd').disabled = !allowed;
+}
+
+async function verifyAdmin() {
+  if (!client) return false;
+  try {
+    const {data:userData,error:userError} = await client.auth.getUser();
+    if (userError || !userData.user) {
+      setDashboard(false);
+      return false;
+    }
+    const {data,error} = await client.rpc('is_site_admin');
+    const allowed = !error && data === true;
+    setDashboard(allowed);
+    return allowed;
+  } catch {
     setDashboard(false);
+    return false;
+  }
+}
+
+function requireAdmin() {
+  if (!adminVerified) {
+    message('Banza winjire nka Admin wemerewe.');
+    return false;
+  }
+  return true;
+}
+
+function validateFiles(files) {
+  if (files.length > MAX_FILES) throw new Error('Hitamo amafoto atarenze 20.');
+  for (const file of files) {
+    if (!TYPES.includes(file.type)) throw new Error('Hari ifoto ifite ubwoko butemewe.');
+    if (file.size > MAX_SIZE) throw new Error('Buri foto ntigomba kurenza 5 MB.');
+  }
+}
+
+function clearUrls(urls) {
+  urls.forEach(url => URL.revokeObjectURL(url));
+  urls.length = 0;
+}
+
+function previewFiles(input, container, urls) {
+  clearUrls(urls);
+  container.replaceChildren();
+  const files = Array.from(input.files || []);
+  try {
+    validateFiles(files);
+  } catch (error) {
+    input.value = '';
+    message(error.message);
     return;
   }
-  client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+    urls.push(url);
+    const card = el('div', undefined, 'photo');
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = file.name;
+    card.append(img, el('small', file.name));
+    container.append(card);
+  });
+  if (files.length) message(files.length + ' amafoto yatoranyijwe.');
+}
 
-  async function uploadNewsImage(file) {
-    if (!file) return null;
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) throw new Error('Ubwoko bw’ifoto ntibwemewe.');
-    if (file.size > MAX_IMAGE_SIZE) throw new Error('Ifoto ntigomba kurenza 5 MB.');
-    const extensionByType = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
-    const extension = extensionByType[file.type];
-    const filename = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
-    const { data, error } = await client.storage.from(STORAGE_BUCKET).upload(filename, file, {
-      contentType: file.type, cacheControl: '3600', upsert: false
-    });
-    if (error) throw new Error('Ifoto ntiyoherejwe muri Supabase Storage: ' + error.message);
-    const { data: publicData } = client.storage.from(STORAGE_BUCKET).getPublicUrl(data.path);
-    if (!publicData || !publicData.publicUrl) throw new Error('URL rusange y’ifoto ntiyabonetse.');
-    return publicData.publicUrl;
+$('newsImageFile').addEventListener('change', () =>
+  previewFiles($('newsImageFile'), $('newsImagePreviews'), newsPreviewUrls)
+);
+$('adImageFile').addEventListener('change', () =>
+  previewFiles($('adImageFile'), $('adImagePreviews'), adPreviewUrls)
+);
+
+function clearNewsForm() {
+  $('newsForm').reset();
+  $('newsId').value = '';
+  $('category').value = 'amakuru';
+  $('newsImage').dataset.originalUrl = '';
+  $('newsImageFile').value = '';
+  clearUrls(newsPreviewUrls);
+  $('newsImagePreviews').replaceChildren();
+  $('existingNewsPhotos').replaceChildren();
+  $('existingNewsGallery').classList.add('hidden');
+  newsGallery = [];
+  $('newsFormHeading').textContent = 'Kongeramo inkuru nshya';
+  $('saveNews').textContent = 'Bika inkuru';
+  $('cancelNewsEdit').classList.add('hidden');
+}
+
+function clearAdForm() {
+  $('adForm').reset();
+  $('adId').value = '';
+  $('adActive').checked = true;
+  $('adImageFile').value = '';
+  clearUrls(adPreviewUrls);
+  $('adImagePreviews').replaceChildren();
+  $('existingAdPhotos').replaceChildren();
+  $('existingAdGallery').classList.add('hidden');
+  adGallery = [];
+  $('saveAd').textContent = 'Bika itangazo';
+  $('cancelEdit').classList.add('hidden');
+}
+
+function formatDate(value) {
+  if (!value) return 'Itariki ntibonetse';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 'Itariki ntibonetse' :
+    date.toLocaleString('rw-RW',{dateStyle:'medium',timeStyle:'short'});
+}
+
+async function uploadImage(file, folder) {
+  if (!TYPES.includes(file.type)) throw new Error('Ubwoko bw’ifoto ntibwemewe.');
+  if (file.size > MAX_SIZE) throw new Error('Ifoto ntigomba kurenza 5 MB.');
+
+  const extensions = {
+    'image/jpeg':'jpg',
+    'image/png':'png',
+    'image/webp':'webp',
+    'image/gif':'gif'
+  };
+
+  const prefix = folder ? folder + '/' : '';
+  const filename = prefix + Date.now() + '-' + crypto.randomUUID() + '.' + extensions[file.type];
+
+  const {data,error} = await client.storage.from(BUCKET).upload(filename,file,{
+    contentType:file.type,
+    cacheControl:'3600',
+    upsert:false
+  });
+
+  if (error) throw new Error('Ifoto ntiyoherejwe: ' + error.message);
+
+  const {data:publicData} = client.storage.from(BUCKET).getPublicUrl(data.path);
+  if (!publicData || !publicData.publicUrl) throw new Error('URL y’ifoto ntiyabonetse.');
+  return publicData.publicUrl;
+}
+
+async function uploadFiles(files, folder) {
+  const urls = [];
+  for (const file of files) {
+    urls.push(await uploadImage(file, folder));
+  }
+  return urls;
+}
+
+async function getNewsGallery(id) {
+  const {data,error} = await client.from('news_images')
+    .select('id,news_id,image_url,sort_order')
+    .eq('news_id',id)
+    .order('sort_order',{ascending:true});
+
+  if (error) throw new Error('Amafoto y’inyongera ntiyabonetse: ' + error.message);
+  return data || [];
+}
+
+async function getAdGallery(id) {
+  const {data,error} = await client.from('advertisement_images')
+    .select('id,advertisement_id,image_url,sort_order')
+    .eq('advertisement_id',id)
+    .order('sort_order',{ascending:true});
+
+  if (error) throw new Error('Amafoto y’itangazo ntiyabonetse: ' + error.message);
+  return data || [];
+}
+
+async function addNewsGallery(id, urls) {
+  if (!urls.length) return;
+  const rows = urls.map((url,index) => ({
+    news_id:id,
+    image_url:url,
+    sort_order:Date.now() + index
+  }));
+  const {error} = await client.from('news_images').insert(rows);
+  if (error) throw new Error('Inkuru yabitswe ariko amafoto y’inyongera ntiyabitswe: ' + error.message);
+}
+
+async function addAdGallery(id, urls) {
+  if (!urls.length) return;
+  const rows = urls.map((url,index) => ({
+    advertisement_id:id,
+    image_url:url,
+    sort_order:Date.now() + index
+  }));
+  const {error} = await client.from('advertisement_images').insert(rows);
+  if (error) throw new Error('Itangazo ryabitswe ariko amafoto y’inyongera ntiyabitswe: ' + error.message);
+}
+
+function showGallery(container, rows, type, mainUrl, parentId) {
+  container.replaceChildren();
+
+  if (mainUrl && safeUrl(mainUrl)) {
+    const card = el('div',undefined,'photo');
+    const img = document.createElement('img');
+    img.src = mainUrl;
+    img.alt = 'Ifoto nyamukuru';
+    card.append(img,el('small','Ifoto nyamukuru'));
+    const remove = el('button','Siba ifoto nyamukuru','danger');
+    remove.type = 'button';
+    remove.addEventListener('click',() => removeMainImage(type,parentId,rows));
+    card.append(remove);
+    container.append(card);
   }
 
-  async function uploadAdImage(file) {
-    if (!file) return null;
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) throw new Error('Ubwoko bw’ifoto ntibwemewe.');
-    if (file.size > MAX_IMAGE_SIZE) throw new Error('Ifoto ntigomba kurenza 5 MB.');
-    const extensionByType = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
-    const filename = `ads/${Date.now()}-${crypto.randomUUID()}.${extensionByType[file.type]}`;
-    const { data, error } = await client.storage.from(STORAGE_BUCKET).upload(filename, file, {
-      contentType: file.type, cacheControl: '3600', upsert: false
-    });
-    if (error) throw new Error('Ifoto y’itangazo ntiyoherejwe: ' + error.message);
-    const { data: publicData } = client.storage.from(STORAGE_BUCKET).getPublicUrl(data.path);
-    if (!publicData || !publicData.publicUrl) throw new Error('URL y’ifoto y’itangazo ntiyabonetse.');
-    return publicData.publicUrl;
-  }
+  rows.forEach(row => {
+    const card = el('div',undefined,'photo');
+    const img = document.createElement('img');
+    img.src = row.image_url;
+    img.alt = 'Ifoto y’inyongera';
+    card.append(img,el('small','Ifoto y’inyongera'));
+    const remove = el('button','Siba iyi foto','danger');
+    remove.type = 'button';
+    remove.addEventListener('click',() => removeGalleryImage(type,row,parentId));
+    card.append(remove);
+    container.append(card);
+  });
+}
 
-  async function uploadMany(files, folder) {
-    const urls = [];
-    for (const file of files) {
-      const url = folder === 'ads' ? await uploadAdImage(file) : await uploadNewsImage(file);
-      urls.push(url);
+async function removeGalleryImage(type,row,parentId) {
+  if (!requireAdmin() || busy) return;
+  if (!confirm('Urashaka gusiba iyi foto gusa?')) return;
+  busy = true;
+  try {
+    const table = type === 'news' ? 'news_images' : 'advertisement_images';
+    const {error} = await client.from(table).delete().eq('id',row.id);
+    if (error) throw error;
+
+    if (type === 'news') {
+      newsGallery = await getNewsGallery(parentId);
+      const article = cachedNews.find(item => String(item.id) === String(parentId));
+      showGallery($('existingNewsPhotos'),newsGallery,'news',article?.image_url,parentId);
+    } else {
+      adGallery = await getAdGallery(parentId);
+      const {data:ad} = await client.from('advertisements').select('image_url').eq('id',parentId).single();
+      showGallery($('existingAdPhotos'),adGallery,'ad',ad?.image_url,parentId);
     }
-    return urls;
+    message('Ifoto yasibwe neza.');
+  } catch(error) {
+    message('Gusiba ifoto byanze: ' + error.message);
+  } finally {
+    busy = false;
   }
+}
 
-  loginButton.addEventListener('click', async () => {
-    if (busy) return;
-    const email = $('email').value.trim();
-    const password = $('password').value;
-    if (!email || !password) { message('Andika email n’ijambo ry’ibanga.'); return; }
-    busy = true; loginButton.disabled = true; message('Turimo kugenzura amakuru yawe...');
-    try {
-      const { error } = await client.auth.signInWithPassword({ email, password });
-      if (error) { setDashboard(false); message('Kwinjira byanze: ' + error.message); return; }
-      if (!(await verifyAdmin())) {
-        await client.auth.signOut(); setDashboard(false); message('Iyi konti ntiyemewe nka Admin.'); return;
-      }
-      message('Winjiye neza nka Admin.'); await loadNews(); await loadAds();
-    } catch { message('Habaye ikibazo cyo guhuza na Supabase.'); }
-    finally { busy = false; loginButton.disabled = false; }
-  });
-  logoutButton.addEventListener('click', async () => {
-    if (client) await client.auth.signOut();
-    setDashboard(false); message('Wasohotse muri konti ya Admin.');
-  });
-  document.querySelectorAll('[data-tab]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (!requireAdmin()) return;
-      $('newsPanel').classList.toggle('hidden', button.dataset.tab !== 'newsPanel');
-      $('adsPanel').classList.toggle('hidden', button.dataset.tab !== 'adsPanel');
-      if (button.dataset.tab === 'adsPanel') loadAds();
-      if (button.dataset.tab === 'newsPanel') loadNews();
-    });
-  });
-  function clearNewsForm() {
-    $('newsForm').reset(); $('newsId').value = ''; $('category').value = 'amakuru'; clearPreview();
-    $('newsFormHeading').textContent = 'Kongeramo inkuru nshya';
-    $('saveNews').textContent = 'Bika inkuru';
-    $('cancelNewsEdit').classList.add('hidden');
-    newsImageFile.value = '';
-  }
-  $('clearNews').addEventListener('click', () => { clearNewsForm(); message('Form y’inkuru yasukuwe.'); });
-  $('cancelNewsEdit').addEventListener('click', () => { clearNewsForm(); message('Guhindura inkuru byahagaritswe.'); });
+async function removeMainImage(type,parentId,rows) {
+  if (!requireAdmin() || busy) return;
+  if (!confirm('Urashaka gusiba ifoto nyamukuru?')) return;
+  busy = true;
 
-  $('newsForm').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!requireAdmin() || busy) return;
-    if (!(await verifyAdmin())) { message('Ongera winjire nka Admin.'); return; }
-    const title = $('newsTitle').value.trim();
-    const body = $('newsBody').value.trim();
-    const manualImageUrl = $('newsImage').value.trim();
-    const sourceUrl = $('sourceUrl').value.trim();
-    const files = Array.from(newsImageFile.files || []);
-    if (!title || !body) { message('Uzuza umutwe n’inkuru yose.'); return; }
-    if (manualImageUrl && !safeUrl(manualImageUrl)) { message('URL y’ifoto si yo.'); return; }
-    if (sourceUrl && !safeUrl(sourceUrl)) { message('Link y’inkomoko si yo.'); return; }
-    if (files.length > 20 || files.some(file => !ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_IMAGE_SIZE)) { message('Hitamo amafoto atarenze 20; buri foto ibe JPG, PNG, WEBP cyangwa GIF kandi itarengeje 5 MB.'); return; }
-    busy = true; saveNewsButton.disabled = true;
-    try {
-      let uploadedUrls = [];
-      if (files.length) {
-        message('Turimo kohereza amafoto muri Supabase Storage...');
-        uploadedUrls = await uploadMany(files, 'news');
-      }
-      const editingId = $('newsId').value;
-      const imageUrl = uploadedUrls[0] || manualImageUrl || (editingId ? $('newsImage').dataset.originalUrl || null : null);
-      const article = {
-        title,
-        category: $('category').value,
-        summary: $('summary').value.trim(),
-        body,
-        image_url: imageUrl,
-        source: $('source').value.trim() || null,
-        source_url: sourceUrl || null,
-        published: $('published').checked
-      };
-      message('Ifoto yiteguye. Turimo kubika inkuru...');
-      let savedNews, error;
-      if (editingId) {
-        const result = await client.from('news').update(article).eq('id', editingId).select('id').single();
-        savedNews = result.data; error = result.error;
-      } else {
-        const result = await client.from('news').insert(article).select('id').single();
-        savedNews = result.data; error = result.error;
-      }
-      if (error) { message('Inkuru ntiyabitswe: ' + error.message + (files.length ? ' Amafoto ashobora kuba yamaze koherezwa muri Storage.' : '')); return; }
-      if (!editingId && uploadedUrls.length > 1) {
-        const extraRows = uploadedUrls.slice(1).map((url, index) => ({ news_id: String(savedNews.id), image_url: url, sort_order: index + 2 }));
-        const { error: galleryError } = await client.from('news_images').insert(extraRows);
-        if (galleryError) { message('Inkuru yabitswe, ariko andi mafoto ntiyabitswe: ' + galleryError.message + '. Kora SQL y’imbonerahamwe news_images mbere yo kongera kugerageza.'); return; }
-      }
-      clearNewsForm();
-      message(editingId ? 'Inkuru yahinduwe neza.' : (article.published ? 'Inkuru yabitswe kandi yatangajwe.' : 'Inkuru yabitswe ariko ntiyatangazwa.'));
+  try {
+    const table = type === 'news' ? 'news' : 'advertisements';
+    const galleryTable = type === 'news' ? 'news_images' : 'advertisement_images';
+    const foreignKey = type === 'news' ? 'news_id' : 'advertisement_id';
+
+    // Ifoto y’inyongera ya mbere izasimbura ifoto nyamukuru.
+    const next = rows.length ? rows[0] : null;
+    const {error:updateError} = await client.from(table)
+      .update({image_url:next ? next.image_url : null})
+      .eq('id',parentId);
+
+    if (updateError) throw updateError;
+
+    if (next) {
+      const {error:deleteError} = await client.from(galleryTable).delete().eq('id',next.id);
+      if (deleteError) throw deleteError;
+    }
+
+    message('Ifoto nyamukuru yasibwe.');
+    if (type === 'news') {
       await loadNews();
-    } catch (error) {
-      message(error && error.message ? error.message : 'Habaye ikibazo mu kohereza ifoto cyangwa kubika inkuru.');
-    } finally {
-      busy = false;
-      await verifyAdmin();
+      await editNews(parentId);
+    } else {
+      await loadAds();
+      await editAd(parentId);
     }
+  } catch(error) {
+    message('Ntibyashobotse gusiba ifoto: ' + error.message);
+  } finally {
+    busy = false;
+  }
+}
+
+async function editNews(id) {
+  const article = cachedNews.find(item => String(item.id) === String(id));
+  if (!article) return;
+
+  try {
+    clearNewsForm();
+    $('newsId').value = article.id;
+    $('newsTitle').value = article.title || '';
+    $('category').value = article.category || 'amakuru';
+    $('summary').value = article.summary || '';
+    $('newsBody').value = article.body || '';
+    $('newsImage').value = article.image_url || '';
+    $('newsImage').dataset.originalUrl = article.image_url || '';
+    $('source').value = article.source || '';
+    $('sourceUrl').value = article.source_url || '';
+    $('published').checked = article.published === true;
+
+    newsGallery = await getNewsGallery(id);
+    showGallery($('existingNewsPhotos'),newsGallery,'news',article.image_url,id);
+    $('existingNewsGallery').classList.remove('hidden');
+
+    $('newsFormHeading').textContent = 'Hindura inkuru';
+    $('saveNews').textContent = 'Bika impinduka';
+    $('cancelNewsEdit').classList.remove('hidden');
+    $('newsForm').scrollIntoView({behavior:'smooth'});
+    message('Uri guhindura inkuru: ' + article.title);
+  } catch(error) {
+    message(error.message);
+  }
+}
+
+async function saveNews(event) {
+  event.preventDefault();
+  if (!requireAdmin() || busy) return;
+  if (!(await verifyAdmin())) {
+    message('Ongera winjire nka Admin.');
+    return;
+  }
+
+  const files = Array.from($('newsImageFile').files || []);
+  const editingId = $('newsId').value;
+  const manualUrl = $('newsImage').value.trim();
+  const originalUrl = $('newsImage').dataset.originalUrl || '';
+
+  try {
+    validateFiles(files);
+  } catch(error) {
+    message(error.message);
+    return;
+  }
+
+  if (manualUrl && !safeUrl(manualUrl)) {
+    message('URL y’ifoto si yo.');
+    return;
+  }
+  if ($('sourceUrl').value.trim() && !safeUrl($('sourceUrl').value.trim())) {
+    message('Link y’inkomoko si yo.');
+    return;
+  }
+
+  busy = true;
+  $('saveNews').disabled = true;
+
+  try {
+    let uploaded = [];
+    if (files.length) {
+      message('Turimo kohereza amafoto...');
+      uploaded = await uploadFiles(files,'');
+    }
+
+    let mainImage;
+    let extras = [];
+
+    if (!editingId) {
+      mainImage = uploaded.length ? uploaded[0] : (manualUrl || null);
+      extras = uploaded.slice(1);
+    } else {
+      // Mu guhindura inkuru, amafoto mashya yongerwa ku yari asanzweho.
+      mainImage = manualUrl || originalUrl || null;
+      extras = uploaded;
+
+      if (!mainImage && uploaded.length) {
+        mainImage = uploaded[0];
+        extras = uploaded.slice(1);
+      }
+    }
+
+    const article = {
+      title:$('newsTitle').value.trim(),
+      category:$('category').value,
+      summary:$('summary').value.trim(),
+      body:$('newsBody').value.trim(),
+      image_url:mainImage,
+      source:$('source').value.trim() || null,
+      source_url:$('sourceUrl').value.trim() || null,
+      published:$('published').checked
+    };
+
+    let result;
+    if (editingId) {
+      result = await client.from('news').update(article).eq('id',editingId).select('id').single();
+    } else {
+      result = await client.from('news').insert(article).select('id').single();
+    }
+
+    if (result.error) throw result.error;
+
+    if (extras.length) {
+      await addNewsGallery(result.data.id,extras);
+    }
+
+    clearNewsForm();
+    message(editingId ? 'Inkuru yahinduwe kandi amafoto mashya yongeweho.' :
+      (article.published ? 'Inkuru yabitswe kandi yatangajwe.' : 'Inkuru yabitswe.'));
+    await loadNews();
+  } catch(error) {
+    message('Habaye ikibazo: ' + error.message);
+  } finally {
+    busy = false;
+    await verifyAdmin();
+  }
+}
+
+function renderNewsList() {
+  const term = $('newsSearch').value.trim().toLowerCase();
+  const filter = $('newsFilter').value;
+  const list = $('newsList');
+  list.replaceChildren();
+
+  const rows = cachedNews.filter(article => {
+    const matchesTerm = !term || [article.title,article.summary,article.body,article.category]
+      .some(value => String(value || '').toLowerCase().includes(term));
+    const matchesStatus = filter === 'all' ||
+      (filter === 'published' ? article.published === true : article.published !== true);
+    return matchesTerm && matchesStatus;
   });
 
-  function formatDate(value) {
-    if (!value) return 'Itariki ntibonetse';
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? 'Itariki ntibonetse' : date.toLocaleString('rw-RW', { dateStyle: 'medium', timeStyle: 'short' });
+  if (!rows.length) {
+    list.append(el('p','Nta nkuru ihuye n’icyo ushakisha.'));
+    return;
   }
-  function renderNewsList(rows) {
-    const term = $('newsSearch').value.trim().toLocaleLowerCase();
-    const filter = $('newsFilter').value;
-    const filtered = (rows || []).filter(article => {
-      const matchesTerm = !term || [article.title, article.summary, article.body, article.category].some(value => String(value || '').toLocaleLowerCase().includes(term));
-      const matchesStatus = filter === 'all' || (filter === 'published' ? article.published === true : article.published !== true);
-      return matchesTerm && matchesStatus;
+
+  rows.forEach(article => {
+    const card = el('article',undefined,'item');
+    card.append(el('h3',article.title || 'Nta mutwe'));
+    card.append(el('span',article.published ? 'Yatangajwe' : 'Draft','badge ' +
+      (article.published ? 'active-badge' : 'inactive-badge')));
+    card.append(el('p','Icyiciro: ' + (article.category || 'Nta cyiciro'),'meta'));
+    card.append(el('p','Yashyizweho: ' + formatDate(article.created_at),'meta'));
+
+    if (article.summary) card.append(el('p',article.summary));
+
+    if (article.image_url && safeUrl(article.image_url)) {
+      const img = document.createElement('img');
+      img.src = article.image_url;
+      img.alt = article.title || 'Ifoto y’inkuru';
+      img.loading = 'lazy';
+      card.append(img);
+    }
+
+    const edit = el('button','Hindura');
+    edit.type = 'button';
+    edit.addEventListener('click',() => editNews(article.id));
+
+    const remove = el('button','Siba inkuru','danger');
+    remove.type = 'button';
+    remove.addEventListener('click',async() => {
+      if (!requireAdmin() || busy) return;
+      if (!confirm('Urashaka gusiba iyi nkuru n’amafoto yayo yose?')) return;
+      busy = true;
+      try {
+        const {error} = await client.from('news').delete().eq('id',article.id);
+        if (error) throw error;
+        if ($('newsId').value === String(article.id)) clearNewsForm();
+        message('Inkuru yasibwe.');
+        await loadNews();
+      } catch(error) {
+        message('Gusiba inkuru byanze: ' + error.message);
+      } finally {
+        busy = false;
+      }
     });
-    newsList.replaceChildren();
-    if (!filtered.length) { newsList.append(makeElement('p', 'Nta nkuru ihuye n’icyo ushakisha.')); return; }
-    for (const article of filtered) {
-      const card = makeElement('article', undefined, 'item');
-      card.append(makeElement('h3', article.title || 'Nta mutwe'));
-      card.append(makeElement('span', article.published ? 'Yatangajwe' : 'Draft / ntiyatangazwa', 'badge ' + (article.published ? 'active-badge' : 'inactive-badge')));
-      card.append(makeElement('p', 'Icyiciro: ' + (article.category || 'Nta cyiciro'), 'meta'));
-      card.append(makeElement('p', 'Yashyizweho: ' + formatDate(article.created_at), 'meta'));
-      if (article.summary) card.append(makeElement('p', article.summary));
-      if (article.image_url && safeUrl(article.image_url)) {
-        const img = document.createElement('img'); img.src = article.image_url; img.alt = article.title || 'Ifoto y’inkuru'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; card.append(img);
-      }
-      const edit = makeElement('button', 'Hindura'); edit.type = 'button';
-      edit.addEventListener('click', () => {
-        clearNewsForm();
-        $('newsId').value = article.id;
-        $('newsTitle').value = article.title || '';
-        $('category').value = article.category || 'amakuru';
-        $('summary').value = article.summary || '';
-        $('newsBody').value = article.body || '';
-        $('newsImage').value = article.image_url || '';
-        $('newsImage').dataset.originalUrl = article.image_url || '';
-        $('source').value = article.source || '';
-        $('sourceUrl').value = article.source_url || '';
-        $('published').checked = article.published === true;
-        $('newsFormHeading').textContent = 'Hindura inkuru';
-        $('saveNews').textContent = 'Bika impinduka';
-        $('cancelNewsEdit').classList.remove('hidden');
-        $('newsForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        message('Uri guhindura inkuru: ' + (article.title || ''));
-      });
-      const remove = makeElement('button', 'Siba inkuru', 'danger'); remove.type = 'button';
-      remove.addEventListener('click', async () => {
-        if (!requireAdmin() || busy) return;
-        if (!confirm('Urashaka gusiba inkuru “' + (article.title || '') + '”? Iki gikorwa ntigisubizwa inyuma.')) return;
-        if (!(await verifyAdmin())) { message('Ongera winjire nka Admin.'); return; }
-        busy = true; message('Turimo gusiba inkuru...');
-        try {
-          // Delete optional gallery rows first if that table exists, to avoid foreign-key conflicts.
-          const galleryResult = await client.from('news_images').delete().eq('news_id', String(article.id));
-          const galleryMissing = galleryResult.error && (galleryResult.error.code === '42P01' || galleryResult.error.code === 'PGRST205');
-          if (galleryResult.error && !galleryMissing) { message('Ntibyashobotse gusiba amafoto y’inyongera: ' + galleryResult.error.message); return; }
-          const { error: deleteError } = await client.from('news').delete().eq('id', article.id);
-          if (deleteError) { message('Gusiba inkuru byanze: ' + deleteError.message); return; }
-          if ($('newsId').value === String(article.id)) clearNewsForm();
-          message('Inkuru yasibwe.'); await loadNews();
-        } catch (error) { message('Habaye ikibazo mu gusiba inkuru: ' + (error.message || 'ongera ugerageze.')); }
-        finally { busy = false; await verifyAdmin(); }
-      });
-      card.append(edit, remove); newsList.append(card);
-    }
-  }
-  let cachedNews = [];
-  async function loadNews() {
-    if (!requireAdmin()) return;
-    if (!(await verifyAdmin())) { message('Ongera winjire nka Admin.'); return; }
-    newsList.replaceChildren(makeElement('p', 'Turimo kuzana inkuru...'));
-    try {
-      const { data, error } = await client.from('news').select('id,title,category,summary,body,image_url,source,source_url,published,created_at').order('created_at', { ascending: false });
-      if (error) { newsList.replaceChildren(makeElement('p', 'Inkuru ntizabonetse: ' + error.message)); return; }
-      cachedNews = data || []; renderNewsList(cachedNews);
-    } catch (error) { newsList.replaceChildren(makeElement('p', 'Habaye ikibazo mu kuzana inkuru: ' + (error.message || 'ongera ugerageze.'))); }
-  }
-  $('refreshNews').addEventListener('click', loadNews);
-  $('newsSearch').addEventListener('input', () => renderNewsList(cachedNews));
-  $('newsFilter').addEventListener('change', () => renderNewsList(cachedNews));
 
-  function clearAdForm() {
-    $('adForm').reset(); $('adId').value = ''; $('adActive').checked = true;
-    clearAdPreview();
-    $('cancelEdit').classList.add('hidden'); $('saveAd').textContent = 'Bika itangazo';
-  }
-  $('cancelEdit').addEventListener('click', () => { clearAdForm(); message('Guhindura itangazo byahagaritswe.'); });
-  $('adForm').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!requireAdmin() || busy) return;
-    if (!(await verifyAdmin())) { message('Ongera winjire nka Admin.'); return; }
-    const title = $('adTitle').value.trim();
-    const selectedAdFiles = Array.from(adImageFile.files || []);
-    let image_url = $('adImage').value.trim();
-    const target_url = $('adTarget').value.trim();
-    const active = $('adActive').checked;
-    const id = $('adId').value;
-    if (!title || (!selectedAdFiles.length && !safeUrl(image_url)) || !safeUrl(target_url)) { message('Uzuza umutwe, hitamo ifoto cyangwa wandike URL yayo, kandi wandike link nyayo.'); return; }
-    if (selectedAdFiles.length > 20 || selectedAdFiles.some(file => !ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_IMAGE_SIZE)) { message('Hitamo amafoto atarenze 20; buri foto ibe ubwoko bwemewe kandi itarengeje 5 MB.'); return; }
-    busy = true; saveAdButton.disabled = true; message(id ? 'Turimo guhindura itangazo...' : 'Turimo kubika itangazo...');
-    try {
-      let uploadedAdUrls = [];
-      if (selectedAdFiles.length) {
-        message('Turimo kohereza amafoto y’itangazo muri Supabase Storage...');
-        uploadedAdUrls = await uploadMany(selectedAdFiles, 'ads');
-        image_url = uploadedAdUrls[0];
-      }
-      const ad = { title, image_url, target_url, active };
-      let result;
-      if (id) result = await client.from('advertisements').update(ad).eq('id', id).select('id').single();
-      else result = await client.from('advertisements').insert(ad).select('id').single();
-      if (result.error) { message('Itangazo ntiryabitswe: ' + result.error.message); return; }
-      if (uploadedAdUrls.length > 1) {
-        const extraAdRows = uploadedAdUrls.slice(1).map((url, index) => ({ advertisement_id: String(result.data.id), image_url: url, sort_order: index + 2 }));
-        const { error: adGalleryError } = await client.from('advertisement_images').insert(extraAdRows);
-        if (adGalleryError) { message('Itangazo ryabitswe, ariko andi mafoto ntiyabitswe: ' + adGalleryError.message + '. Kora SQL y’imbonerahamwe advertisement_images.'); return; }
-      }
-      clearAdForm(); message(id ? 'Itangazo ryahinduwe.' : 'Itangazo ryabitswe.'); await loadAds();
-    } catch { message('Habaye ikibazo mu kubika itangazo.'); }
-    finally { busy = false; await verifyAdmin(); }
+    card.append(edit,remove);
+    list.append(card);
   });
-  function makeElement(tag, text, className) {
-    const element = document.createElement(tag);
-    if (text !== undefined) element.textContent = text;
-    if (className) element.className = className;
-    return element;
+}
+
+async function loadNews() {
+  if (!requireAdmin()) return;
+  if (!(await verifyAdmin())) return;
+
+  $('newsList').textContent = 'Turimo kuzana inkuru...';
+
+  const {data,error} = await client.from('news')
+    .select('id,title,category,summary,body,image_url,source,source_url,published,created_at')
+    .order('created_at',{ascending:false});
+
+  if (error) {
+    $('newsList').textContent = 'Inkuru ntizabonetse: ' + error.message;
+    return;
   }
-  async function loadAds() {
+
+  cachedNews = data || [];
+  renderNewsList();
+}
+
+$('newsForm').addEventListener('submit',saveNews);
+$('clearNews').addEventListener('click',() => {
+  clearNewsForm();
+  message('Form y’inkuru yasukuwe.');
+});
+$('cancelNewsEdit').addEventListener('click',() => {
+  clearNewsForm();
+  message('Guhindura inkuru byahagaritswe.');
+});
+$('refreshNews').addEventListener('click',loadNews);
+$('newsSearch').addEventListener('input',renderNewsList);
+$('newsFilter').addEventListener('change',renderNewsList);
+
+async function editAd(id) {
+  const {data:ad,error} = await client.from('advertisements')
+    .select('id,title,image_url,target_url,active')
+    .eq('id',id).single();
+
+  if (error) {
+    message('Itangazo ntiryabonetse: ' + error.message);
+    return;
+  }
+
+  clearAdForm();
+  $('adId').value = ad.id;
+  $('adTitle').value = ad.title || '';
+  $('adImage').value = ad.image_url || '';
+  $('adImage').dataset.originalUrl = ad.image_url || '';
+  $('adTarget').value = ad.target_url || '';
+  $('adActive').checked = !!ad.active;
+
+  try {
+    adGallery = await getAdGallery(id);
+    showGallery($('existingAdPhotos'),adGallery,'ad',ad.image_url,id);
+    $('existingAdGallery').classList.remove('hidden');
+  } catch(error) {
+    message(error.message);
+  }
+
+  $('saveAd').textContent = 'Bika impinduka';
+  $('cancelEdit').classList.remove('hidden');
+  $('adForm').scrollIntoView({behavior:'smooth'});
+}
+
+async function saveAd(event) {
+  event.preventDefault();
+  if (!requireAdmin() || busy) return;
+  if (!(await verifyAdmin())) return;
+
+  const files = Array.from($('adImageFile').files || []);
+  const id = $('adId').value;
+  const title = $('adTitle').value.trim();
+  const target = $('adTarget').value.trim();
+  const manualUrl = $('adImage').value.trim();
+  const originalUrl = $('adImage').dataset.originalUrl || '';
+
+  try {
+    validateFiles(files);
+  } catch(error) {
+    message(error.message);
+    return;
+  }
+
+  if (!title || !safeUrl(target) || (!manualUrl && !originalUrl && !files.length)) {
+    message('Uzuza umutwe, ifoto na link y’itangazo.');
+    return;
+  }
+  if (manualUrl && !safeUrl(manualUrl)) {
+    message('URL y’ifoto si yo.');
+    return;
+  }
+
+  busy = true;
+  try {
+    let uploaded = [];
+    if (files.length) {
+      message('Turimo kohereza amafoto y’itangazo...');
+      uploaded = await uploadFiles(files,'ads');
+    }
+
+    let imageUrl;
+    let extras = [];
+
+    if (!id) {
+      imageUrl = uploaded.length ? uploaded[0] : manualUrl;
+      extras = uploaded.slice(1);
+    } else {
+      imageUrl = manualUrl || originalUrl || null;
+      extras = uploaded;
+      if (!imageUrl && uploaded.length) {
+        imageUrl = uploaded[0];
+        extras = uploaded.slice(1);
+      }
+    }
+
+    const ad = {
+      title,
+      image_url:imageUrl,
+      target_url:target,
+      active:$('adActive').checked
+    };
+
+    let result;
+    if (id) {
+      result = await client.from('advertisements').update(ad)
+        .eq('id',id).select('id').single();
+    } else {
+      result = await client.from('advertisements').insert(ad)
+        .select('id').single();
+    }
+
+    if (result.error) throw result.error;
+    if (extras.length) await addAdGallery(result.data.id,extras);
+
+    clearAdForm();
+    message(id ? 'Itangazo ryahinduwe kandi amafoto mashya yongeweho.' : 'Itangazo ryabitswe.');
+    await loadAds();
+  } catch(error) {
+    message('Habaye ikibazo: ' + error.message);
+  } finally {
+    busy = false;
+    await verifyAdmin();
+  }
+}
+
+$('adForm').addEventListener('submit',saveAd);
+$('cancelEdit').addEventListener('click',() => {
+  clearAdForm();
+  message('Guhindura itangazo byahagaritswe.');
+});
+
+async function loadAds() {
+  if (!requireAdmin()) return;
+  if (!(await verifyAdmin())) return;
+
+  const list = $('adsList');
+  list.textContent = 'Turimo kuzana amatangazo...';
+
+  const {data,error} = await client.from('advertisements')
+    .select('id,title,image_url,target_url,active,created_at')
+    .order('created_at',{ascending:false});
+
+  if (error) {
+    list.textContent = 'Amatangazo ntiyabonetse: ' + error.message;
+    return;
+  }
+
+  list.replaceChildren();
+  if (!data || !data.length) {
+    list.append(el('p','Nta matangazo arabikwa.'));
+    return;
+  }
+
+  for (const ad of data) {
+    const card = el('div',undefined,'item');
+    card.append(el('h3',ad.title || 'Nta mutwe'));
+    card.append(el('span',ad.active ? 'Rikora' : 'Ntirikora',
+      'badge ' + (ad.active ? 'active-badge' : 'inactive-badge')));
+
+    if (ad.image_url && safeUrl(ad.image_url)) {
+      const img = document.createElement('img');
+      img.src = ad.image_url;
+      img.alt = ad.title || 'Ifoto y’itangazo';
+      img.loading = 'lazy';
+      card.append(img);
+    }
+
+    const edit = el('button','Hindura');
+    edit.type = 'button';
+    edit.addEventListener('click',() => editAd(ad.id));
+
+    const toggle = el('button',ad.active ? 'Hagarika' : 'Kora','secondary');
+    toggle.type = 'button';
+    toggle.addEventListener('click',async() => {
+      if (!requireAdmin() || busy) return;
+      const {error:updateError} = await client.from('advertisements')
+        .update({active:!ad.active}).eq('id',ad.id);
+      if (updateError) message(updateError.message);
+      else {
+        message('Imiterere y’itangazo yahinduwe.');
+        await loadAds();
+      }
+    });
+
+    const remove = el('button','Siba','danger');
+    remove.type = 'button';
+    remove.addEventListener('click',async() => {
+      if (!requireAdmin() || busy) return;
+      if (!confirm('Urashaka gusiba iri tangazo n’amafoto yaryo yose?')) return;
+      const {error:deleteError} = await client.from('advertisements')
+        .delete().eq('id',ad.id);
+      if (deleteError) message(deleteError.message);
+      else {
+        message('Itangazo ryasibwe.');
+        await loadAds();
+      }
+    });
+
+    card.append(edit,toggle,remove);
+    list.append(card);
+  }
+}
+
+$('refreshAds').addEventListener('click',loadAds);
+
+if (!window.supabase) {
+  message('Supabase ntiyafungutse. Reba internet wongere ugerageze.');
+  $('login').disabled = true;
+  setDashboard(false);
+  return;
+}
+
+client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+$('login').addEventListener('click',async() => {
+  if (busy) return;
+  const email = $('email').value.trim();
+  const password = $('password').value;
+  if (!email || !password) {
+    message('Andika email n’ijambo ry’ibanga.');
+    return;
+  }
+
+  busy = true;
+  $('login').disabled = true;
+  message('Turimo kugenzura amakuru yawe...');
+
+  try {
+    const {error} = await client.auth.signInWithPassword({email,password});
+    if (error) throw error;
+
+    if (!(await verifyAdmin())) {
+      await client.auth.signOut();
+      throw new Error('Iyi konti ntiyemewe nka Admin.');
+    }
+
+    message('Winjiye neza nka Admin.');
+    await loadNews();
+    await loadAds();
+  } catch(error) {
+    message('Kwinjira byanze: ' + error.message);
+  } finally {
+    busy = false;
+    $('login').disabled = false;
+  }
+});
+
+$('logout').addEventListener('click',async() => {
+  if (client) await client.auth.signOut();
+  setDashboard(false);
+  message('Wasohotse muri konti ya Admin.');
+});
+
+document.querySelectorAll('[data-tab]').forEach(button => {
+  button.addEventListener('click',() => {
     if (!requireAdmin()) return;
-    if (!(await verifyAdmin())) { message('Ongera winjire nka Admin.'); return; }
-    const list = $('adsList'); list.replaceChildren(makeElement('p', 'Turimo kuzana amatangazo...'));
-    try {
-      const { data, error } = await client.from('advertisements').select('id,title,image_url,target_url,active,created_at').order('created_at', { ascending: false });
-      if (error) { list.replaceChildren(makeElement('p', 'Amatangazo ntiyabonetse: ' + error.message)); return; }
-      list.replaceChildren();
-      if (!data || data.length === 0) { list.append(makeElement('p', 'Nta matangazo arabikwa.')); return; }
-      for (const ad of data) {
-        const card = makeElement('div', undefined, 'item');
-        card.append(makeElement('h3', ad.title || 'Nta mutwe'));
-        card.append(makeElement('span', ad.active ? 'Rikora' : 'Ntirikora', 'badge ' + (ad.active ? 'active-badge' : 'inactive-badge')));
-        if (ad.image_url && safeUrl(ad.image_url)) {
-          const img = document.createElement('img'); img.src = ad.image_url; img.alt = ad.title || 'Ifoto y’itangazo'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; card.append(img);
-        }
-        if (ad.target_url && safeUrl(ad.target_url)) {
-          const link = document.createElement('a'); link.href = ad.target_url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Reba link y’itangazo'; card.append(link);
-        }
-        const edit = makeElement('button', 'Hindura'); edit.type = 'button';
-        edit.addEventListener('click', () => {
-          clearAdPreview(); adImageFile.value = '';
-          $('adId').value = ad.id; $('adTitle').value = ad.title || ''; $('adImage').value = ad.image_url || ''; $('adTarget').value = ad.target_url || ''; $('adActive').checked = !!ad.active;
-          $('saveAd').textContent = 'Bika impinduka'; $('cancelEdit').classList.remove('hidden'); $('adForm').scrollIntoView({ behavior: 'smooth' }); message('Uri guhindura itangazo: ' + ad.title);
-        });
-        const toggle = makeElement('button', ad.active ? 'Hagarika' : 'Kora', ad.active ? 'secondary' : 'success'); toggle.type = 'button';
-        toggle.addEventListener('click', async () => {
-          if (!requireAdmin()) return;
-          if (!confirm(ad.active ? 'Urashaka guhagarika iri tangazo?' : 'Urashaka gukora iri tangazo?')) return;
-          const { error: updateError } = await client.from('advertisements').update({ active: !ad.active }).eq('id', ad.id);
-          if (updateError) message('Impinduka yanze: ' + updateError.message); else { message('Imiterere y’itangazo yahinduwe.'); await loadAds(); }
-        });
-        const remove = makeElement('button', 'Siba', 'danger'); remove.type = 'button';
-        remove.addEventListener('click', async () => {
-          if (!requireAdmin()) return;
-          if (!confirm('Urashaka gusiba itangazo "' + (ad.title || '') + '"? Iki gikorwa ntigisubizwa inyuma.')) return;
-          const { error: deleteError } = await client.from('advertisements').delete().eq('id', ad.id);
-          if (deleteError) message('Gusiba byanze: ' + deleteError.message); else { message('Itangazo ryasibwe.'); await loadAds(); }
-        });
-        card.append(edit, toggle, remove); list.append(card);
-      }
-    } catch { list.replaceChildren(makeElement('p', 'Habaye ikibazo mu kuzana amatangazo.')); }
-  }
-  $('refreshAds').addEventListener('click', loadAds);
-  verifyAdmin().then(async allowed => {
-    if (allowed) { message('Konti ya Admin iracyafunguye.'); await loadNews(); await loadAds(); }
+    const news = button.dataset.tab === 'newsPanel';
+    $('newsPanel').classList.toggle('hidden',!news);
+    $('adsPanel').classList.toggle('hidden',news);
+    if (news) loadNews();
+    else loadAds();
   });
+});
+
+verifyAdmin().then(async allowed => {
+  if (allowed) {
+    message('Konti ya Admin iracyafunguye.');
+    await loadNews();
+    await loadAds();
+  }
+});
+
 })();
 </script>
 </body>
