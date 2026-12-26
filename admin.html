@@ -7,46 +7,47 @@
 <title>Admin Dashboard | ISANO KIGALI NEWS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033;line-height:1.6}
-.container{max-width:1000px;margin:auto}
-header{background:#123b70;color:white;padding:24px;border-radius:12px;margin-bottom:20px}
-section{background:white;padding:22px;margin-bottom:20px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
-h2{color:#123b70;margin-top:0}
-label{display:block;font-weight:bold;margin:12px 0 5px}
-input:not([type=checkbox]):not([type=file]),textarea,select{display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white;color:#172033}
-input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #94a3b8;border-radius:7px;background:#f8fafc}
-input[type=checkbox]{width:19px;height:19px}
-button{padding:11px 16px;margin:5px 5px 5px 0;border:0;border-radius:7px;background:#123b70;color:white;font-size:15px;cursor:pointer}
-button:hover{background:#205493}
-button:disabled{opacity:.55;cursor:not-allowed}
-.secondary{background:#64748b}.danger{background:#b91c1c}.success{background:#166534}
-.help,.meta{color:#64748b;font-size:14px}
-#status{padding:12px;background:#f8fafc;border-radius:7px;overflow-wrap:anywhere}
+body{margin:0;background:#eef0f4;color:#14213d;font:14px/1.5 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
 .hidden{display:none!important}
-.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
-.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.row label{margin:0}
-.item{border:1px solid #e2e8f0;border-radius:9px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
-.item img{width:100%;max-width:240px;height:150px;object-fit:contain;margin:8px 0;background:#f8fafc}
-.badge{display:inline-block;padding:3px 9px;border-radius:20px;background:#e2e8f0;font-size:13px}
-.active-badge{background:#dcfce7;color:#166534}
-.inactive-badge{background:#fee2e2;color:#991b1b}
-.news-tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:12px 0}
-.gallery{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-.photo{width:145px;border:1px solid #cbd5e1;border-radius:8px;padding:7px;overflow-wrap:anywhere}
-.photo img{width:100%;height:100px;object-fit:contain;background:#f8fafc}
-.photo button{font-size:12px;padding:7px}
-@media(max-width:600px){body{padding:9px}section{padding:15px}.news-tools{grid-template-columns:1fr}}
+.container{max-width:1200px;margin:0 auto;padding:16px}
+header{background:#0b1f36;color:#fff;border-radius:12px;padding:16px 22px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font:bold 22px Georgia,serif}header p{margin:0;color:#aab7ca;font-size:12px}
+header a{color:#fff;border:1px solid #ffffff55;border-radius:6px;padding:7px 12px;text-decoration:none}
+section{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px #0001}
+h2{margin:0 0 12px;font-size:18px}h3{margin:6px 0;font-size:15px}
+label{display:block;font-weight:bold;font-size:12px;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #d5dae2;border-radius:8px;font:inherit;background:#fff}
+input[type=checkbox]{width:auto}input[type=color]{height:42px;padding:4px}
+.row{display:flex;gap:8px;align-items:center}.row label{margin:0}
+button{border:0;border-radius:8px;background:#1266b2;color:#fff;padding:10px 15px;margin:8px 6px 0 0;font:bold 13px Arial,sans-serif;cursor:pointer}
+button.secondary{background:#e7eaf0;color:#14213d}button.danger{background:#c1121f}button.ok{background:#16834a}button:disabled{opacity:.5}
+body:not(.in) .login{max-width:420px;margin:30px auto}body.in .login{padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+body.in .login>:not(#status):not(#logout){display:none}body.in .login p,body.in .login button{margin:0}
+body:not(.in) #logout{display:none}
+#dashboard:not(.hidden){display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
+#dashboard>.menu{grid-row:span 9;position:sticky;top:12px;padding:10px}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tabs button{margin:0;text-align:left;background:none;color:#14213d;display:flex;justify-content:space-between}
+.tabs button.active{background:#0b1f36;color:#fff}
+.tabs em{font-style:normal;background:#c1121f;color:#fff;border-radius:10px;padding:0 7px;font-size:11px}.tabs em:empty{display:none}
+#dashboard>section:not(.menu){margin:0;grid-column:2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{border:1px solid #e2e5ea;border-radius:10px;padding:16px}.stat b{display:block;font-size:28px}
+.item{border:1px solid #e2e5ea;border-radius:10px;padding:14px;margin-top:12px}
+.item>img{width:140px;height:90px;object-fit:cover;border-radius:6px;display:block}
+.meta,.help{color:#64748b;font-size:12px}
+.badge{display:inline-block;border-radius:10px;padding:2px 9px;font-size:11px;font-weight:bold}.active-badge{background:#dcfce7;color:#166534}.inactive-badge{background:#fef3c7;color:#854d0e}
+.gallery{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.photo{width:130px}.photo img{width:100%;height:90px;object-fit:cover;border-radius:6px}
+.news-tools{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+details{border:1px solid #e2e5ea;border-radius:8px;padding:10px 12px}
+@media(max-width:700px){#dashboard:not(.hidden){grid-template-columns:minmax(0,1fr)}#dashboard>section:not(.menu){grid-column:1}#dashboard>.menu{grid-row:auto;position:static}.tabs{flex-direction:row;overflow-x:auto}.tabs button{white-space:nowrap;gap:6px}.news-tools{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="container">
-<header>
-<h1>ISANO KIGALI NEWS</h1>
-<p>Admin Dashboard — Gucunga amakuru n'amatangazo</p>
-</header>
+<header><div><h1>ISANO KIGALI NEWS</h1><p>Admin — Gucunga urubuga rwose</p></div><a href="./" target="_blank" rel="noopener">Reba urubuga ↗</a></header>
 
-<section>
+<section class="login">
 <h2>Kwinjira muri Admin</h2>
 <label for="email">Email ya Admin</label>
 <input id="email" type="email" autocomplete="username" placeholder="Email yawe">
@@ -58,15 +59,17 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </section>
 
 <div id="dashboard" class="hidden">
-<section>
-<h2>Ibikorwa bya Admin</h2>
-<div class="tabs">
-<button type="button" data-tab="newsPanel">Inkuru</button>
-<button type="button" data-tab="adsPanel">Amatangazo</button>
-</div>
-</section>
+<section class="menu"><div class="tabs">
+<button type="button" data-tab="homePanel" class="active">📊 Incamake</button>
+<button type="button" data-tab="newsPanel">📰 Inkuru</button>
+<button type="button" data-tab="adsPanel">📣 Amatangazo</button>
+<button type="button" data-tab="commentsPanel">💬 Ibitekerezo <em id="pendingCount"></em></button>
+<button type="button" data-tab="settingsPanel">⚙️ Urubuga</button>
+</div></section>
 
-<section id="newsPanel">
+<section id="homePanel"><h2>Incamake</h2><div class="stats" id="stats"></div></section>
+
+<section id="newsPanel" class="hidden">
 <h2 id="newsFormHeading">Kongeramo inkuru nshya</h2>
 <form id="newsForm">
 <input type="hidden" id="newsId">
@@ -148,6 +151,31 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <button type="button" id="refreshNews" class="secondary">Ongera urebe inkuru</button>
 <div id="newsList"></div>
 </section>
+
+<section id="commentsPanel" class="hidden"><h2>Ibitekerezo by’abasomyi</h2>
+<select id="commentFilter"><option value="pending">Bitegereje kwemezwa</option><option value="approved">Byemejwe</option><option value="rejected">Byanzwe</option></select>
+<div id="commentsList"></div></section>
+
+<section id="settingsPanel" class="hidden"><h2>Guhindura urubuga</h2>
+<form id="settingsForm">
+<label for="set_site_name">Izina ry’urubuga</label><input id="set_site_name" type="text" placeholder="ISANO KIGALI NEWS">
+<label for="set_tagline">Interuro iri munsi y’izina</label><input id="set_tagline" type="text" placeholder="Amakuru agezweho mu Rwanda no ku isi">
+<label for="set_color_main">Ibara nyamukuru</label><input id="set_color_main" type="color" value="#0b1f36">
+<label for="set_color_accent">Ibara ry’imitwe n’ibimenyetso</label><input id="set_color_accent" type="color" value="#c1121f">
+<label for="set_breaking">Itangazo ryihutirwa rinyura hejuru (nurireka ubusa, hanyura inkuru nshya)</label><input id="set_breaking" type="text">
+<label for="set_about">Abo turi bo</label><textarea id="set_about" rows="4"></textarea>
+<label for="set_phone">Telefone</label><input id="set_phone" type="text">
+<label for="set_email">Email</label><input id="set_email" type="email">
+<label for="set_address">Aho mukorera</label><input id="set_address" type="text">
+<label for="set_whatsapp">Link ya WhatsApp</label><input id="set_whatsapp" type="url">
+<label for="set_facebook">Link ya Facebook</label><input id="set_facebook" type="url">
+<label for="set_instagram">Link ya Instagram</label><input id="set_instagram" type="url">
+<label for="set_youtube">Link ya YouTube</label><input id="set_youtube" type="url">
+<div class="row" style="margin-top:12px"><input type="checkbox" id="set_show_categories" checked><label for="set_show_categories">Erekana ibice bya buri cyiciro</label></div>
+<div class="row" style="margin-top:12px"><input type="checkbox" id="set_show_trending" checked><label for="set_show_trending">Erekana amakuru akunzwe</label></div>
+<div class="row" style="margin-top:12px"><input type="checkbox" id="set_show_videos" checked><label for="set_show_videos">Erekana amakuru ya video</label></div>
+<button type="submit">Bika impinduka z’urubuga</button>
+</form></section>
 
 <section id="adsPanel" class="hidden">
 <h2>Gucunga amatangazo</h2>
@@ -238,6 +266,7 @@ function safeUrl(value) {
 
 function setDashboard(allowed) {
   adminVerified = allowed;
+  document.body.classList.toggle('in',allowed);
   $('dashboard').classList.toggle('hidden', !allowed);
   $('saveNews').disabled = !allowed;
   $('saveAd').disabled = !allowed;
@@ -974,6 +1003,7 @@ $('login').addEventListener('click',async() => {
     message('Winjiye neza nka Admin.');
     await loadNews();
     await loadAds();
+    await loadStats();
   } catch(error) {
     message('Kwinjira byanze: ' + error.message);
   } finally {
@@ -988,14 +1018,95 @@ $('logout').addEventListener('click',async() => {
   message('Wasohotse muri konti ya Admin.');
 });
 
+
+const PANELS=['homePanel','newsPanel','adsPanel','commentsPanel','settingsPanel'];
+const TEXT_KEYS=['site_name', 'tagline', 'color_main', 'color_accent', 'breaking', 'about', 'phone', 'email', 'address', 'whatsapp', 'facebook', 'instagram', 'youtube'];
+const CHECK_KEYS=['show_categories', 'show_trending', 'show_videos'];
+
+async function countRows(table, column, value) {
+  let query = client.from(table).select('id',{count:'exact',head:true});
+  if (column) query = query.eq(column,value);
+  const {count,error} = await query;
+  return error ? '—' : count;
+}
+
+async function loadStats() {
+  const [published,drafts,ads,pending] = await Promise.all([
+    countRows('news','published',true), countRows('news','published',false),
+    countRows('advertisements','active',true), countRows('comments','status','pending')]);
+  $('stats').replaceChildren(...[['Inkuru zatangajwe',published],['Drafts',drafts],['Amatangazo akora',ads],['Ibitekerezo bitegereje',pending]].map(([label,n]) => {
+    const card = el('div',undefined,'stat');
+    card.append(el('b',String(n)),el('span',label));
+    return card;
+  }));
+  $('pendingCount').textContent = pending > 0 ? String(pending) : '';
+}
+
+async function loadComments() {
+  const list = $('commentsList');
+  list.textContent = 'Turimo kuzana ibitekerezo...';
+  const {data,error} = await client.from('comments').select('id,news_id,name,content,status,created_at')
+    .eq('status',$('commentFilter').value).order('created_at',{ascending:false}).limit(100);
+  if (error) { list.textContent = 'Ibitekerezo ntibyabonetse: ' + error.message; return; }
+  list.replaceChildren();
+  if (!data.length) list.append(el('p','Nta bitekerezo birimo.'));
+  data.forEach(row => {
+    const card = el('div',undefined,'item');
+    const article = cachedNews.find(item => String(item.id) === String(row.news_id));
+    card.append(el('h3',row.name),el('p',formatDate(row.created_at) + (article ? ' · ' + article.title : ''),'meta'),el('p',row.content));
+    const action = (label,cls,run) => {
+      const button = el('button',label,cls);
+      button.type = 'button';
+      button.addEventListener('click',async() => {
+        if (!requireAdmin()) return;
+        button.disabled = true;
+        const {data:changed,error:failed} = await run().select('id');
+        if (failed || !changed.length) message('Byanze: ' + (failed ? failed.message : 'nta burenganzira.'));
+        else message('Byakozwe.');
+        await loadComments();
+        await loadStats();
+      });
+      card.append(button);
+    };
+    if (row.status !== 'approved') action('✓ Emeza','ok',() => client.from('comments').update({status:'approved'}).eq('id',row.id));
+    if (row.status !== 'rejected') action('Anga','secondary',() => client.from('comments').update({status:'rejected'}).eq('id',row.id));
+    action('Siba','danger',() => client.from('comments').delete().eq('id',row.id));
+    list.append(card);
+  });
+}
+
+let settingsLoaded = false;
+async function loadSiteSettings() {
+  settingsLoaded = false;
+  const {data,error} = await client.from('site_settings').select('data').eq('id',1).maybeSingle();
+  if (error) { message('Banza ukore SQL ya admin: ' + error.message); return; }
+  const values = (data && data.data) || {};
+  TEXT_KEYS.forEach(key => { if (values[key] !== undefined) $('set_' + key).value = values[key]; });
+  CHECK_KEYS.forEach(key => { $('set_' + key).checked = values[key] !== false; });
+  settingsLoaded = true;
+}
+
+$('settingsForm').addEventListener('submit',async event => {
+  event.preventDefault();
+  if (!requireAdmin()) return;
+  if (!settingsLoaded) { message('Igenamiterere ntiryafungutse. Ongera ukande ⚙️ Urubuga.'); return; }
+  const values = {};
+  TEXT_KEYS.forEach(key => { values[key] = $('set_' + key).value.trim(); });
+  CHECK_KEYS.forEach(key => { values[key] = $('set_' + key).checked; });
+  const {error} = await client.from('site_settings').upsert({id:1,data:values});
+  message(error ? 'Kubika byanze: ' + error.message : 'Impinduka zabitswe. Fungura urubuga ukore refresh.');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+$('commentFilter').addEventListener('change',loadComments);
+
 document.querySelectorAll('[data-tab]').forEach(button => {
   button.addEventListener('click',() => {
     if (!requireAdmin()) return;
-    const news = button.dataset.tab === 'newsPanel';
-    $('newsPanel').classList.toggle('hidden',!news);
-    $('adsPanel').classList.toggle('hidden',news);
-    if (news) loadNews();
-    else loadAds();
+    const tab = button.dataset.tab;
+    PANELS.forEach(id => $(id).classList.toggle('hidden',id !== tab));
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active',b === button));
+    ({homePanel:loadStats,newsPanel:loadNews,adsPanel:loadAds,commentsPanel:loadComments,settingsPanel:loadSiteSettings})[tab]();
   });
 });
 
@@ -1004,6 +1115,7 @@ verifyAdmin().then(async allowed => {
     message('Konti ya Admin iracyafunguye.');
     await loadNews();
     await loadAds();
+    await loadStats();
   }
 });
 
