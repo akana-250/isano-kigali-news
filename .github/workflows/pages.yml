@@ -1,0 +1,78 @@
+name: ISANO pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build SEO pages
+        run: |
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude _site ./ _site/
+          node - <<'EOF'
+          const fs = require("fs");
+          const SITE = "https://isanokigalinews.co.rw";
+          let html = fs.readFileSync("index.html", "utf8");
+          const url = html.match(/SUPABASE_URL='([^']+)'/)[1];
+          const key = html.match(/SUPABASE_KEY='([^']+)'/)[1];
+          html = html.replace('<link rel="canonical" href="./">', "");
+          if (!html.includes("extra.js")) {
+            const end = html.lastIndexOf("</body>");
+            html = html.slice(0, end) + '<script src="extra.js"></script>\n' + html.slice(end);
+          }
+          fs.writeFileSync("_site/index.html", html);
+          const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+          (async () => {
+            const res = await fetch(url + "/rest/v1/news?select=*&published=eq.true&order=created_at.desc&limit=1000", { headers: { apikey: key } });
+            if (!res.ok) throw new Error("Supabase " + res.status);
+            const list = await res.json();
+            fs.mkdirSync("_site/p", { recursive: true });
+            const links = [SITE + "/"];
+            for (const n of list) {
+              const id = encodeURIComponent(n.id);
+              const desc = esc(String(n.summary || n.body || n.title).replace(/\s+/g, " ").slice(0, 160));
+              const image = /^https?:/.test(n.image_url || "") ? `<meta property="og:image" content="${esc(n.image_url)}">\n<meta name="twitter:card" content="summary_large_image">` : "";
+              fs.writeFileSync(`_site/p/${id}.html`, `<!DOCTYPE html>
+          <html lang="rw"><head><meta charset="UTF-8">
+          <title>${esc(n.title)} | ISANO KIGALI NEWS</title>
+          <meta name="description" content="${desc}">
+          <meta property="og:type" content="article">
+          <meta property="og:site_name" content="ISANO KIGALI NEWS">
+          <meta property="og:title" content="${esc(n.title)}">
+          <meta property="og:description" content="${desc}">
+          <meta property="og:url" content="${SITE}/p/${id}.html">
+          ${image}
+          <script>location.replace("../?id=${id}")</script>
+          </head><body><h1>${esc(n.title)}</h1><p>${esc(n.author || "ISANO KIGALI NEWS")}</p><p>${esc(n.body || n.summary)}</p><a href="../?id=${id}">Soma inkuru</a></body></html>`);
+              links.push(SITE + "/?id=" + id);
+            }
+            fs.writeFileSync("_site/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + links.map(l => `<url><loc>${esc(l)}</loc></url>`).join("\n") + "\n</urlset>\n");
+            fs.writeFileSync("_site/robots.txt", "User-agent: *\nAllow: /\nSitemap: " + SITE + "/sitemap.xml\n");
+            console.log("Article pages:", list.length);
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
