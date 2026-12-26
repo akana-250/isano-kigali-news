@@ -28,193 +28,149 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8649337888774418" crossorigin="anonymous"></script>
 <title>ISANO KIGALI NEWS | Amakuru agezweho</title>
 <style>
-:root{--navy:#092b52;--blue:#1266b2;--gold:#f2b632;--light:#f3f6fa;--text:#172033;--muted:#64748b}
+:root{--bg:#e9ebef;--page:#fff;--soft:#f5f6f8;--text:#14213d;--muted:#5f6b7e;--line:#e2e5ea;--navy:#0b1f36;--head:#0b1f36;--red:#c1121f;--blue:#1266b2;--gold:#f2b632}
+body.dark-mode{--bg:#05080e;--page:#101722;--soft:#1a2332;--text:#e8ecf3;--muted:#9aa7bb;--line:#2a3547;--head:#fff;--red:#ff5a66;--blue:#63b3ff;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:15px}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text);line-height:1.6}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 img{max-width:100%}
-.container{width:min(1180px,94%);margin:auto}
-.topbar{background:#061c36;color:white;font-size:13px;padding:7px 0}
-.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand-row{background:white;padding:18px 0}
-.brand-row .container{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.brand h1{margin:0;color:var(--navy);font-size:clamp(25px,4vw,38px);letter-spacing:-1px}
-.brand h1 span{color:var(--gold)}
-.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
-.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.search{display:flex;width:min(350px,100%)}
-.search input{min-width:0;width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px 0 0 7px}
-.search button{border:0;color:white;background:var(--blue);padding:0 15px;border-radius:0 7px 7px 0}
-.admin-button{border:0;background:var(--gold);color:var(--navy);padding:10px 13px;border-radius:7px;font-weight:bold}
-nav{background:var(--navy);color:white}
-.nav-inner{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
-.nav-inner button{white-space:nowrap;border:0;color:white;background:transparent;padding:13px;font-weight:bold}
-.nav-inner button:hover,.nav-inner button.active{background:var(--blue)}
-.ticker{background:var(--gold);color:#182538;padding:8px 0;font-size:14px;font-weight:bold}
-.ticker .container{display:flex;gap:12px;align-items:center}
-.ticker-label{background:var(--navy);color:white;padding:3px 8px;border-radius:3px;white-space:nowrap}
-#tickerText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-main{padding:22px 0 40px}
-.section-heading{display:flex;align-items:center;gap:10px;margin:0 0 15px}
-.section-heading h2{font-size:22px;margin:0;color:var(--navy)}
-.section-heading:after{content:"";height:3px;background:var(--gold);flex:1;max-width:90px}
 .hidden{display:none!important}
-.advertisements-section{margin:0 0 24px;padding:12px;background:white;border:1px solid #e2e8f0;border-radius:10px}
-.advertisements-section .section-heading{margin-bottom:8px}
-.advertisements-section .section-heading h2{font-size:19px}
-.advertisements-grid{display:block}
-.ad-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;min-height:110px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}
-.ad-card h3{grid-column:2;grid-row:1;margin:0;color:var(--navy);font-size:16px;overflow-wrap:anywhere}
-.ad-card img{grid-column:1;grid-row:1 / span 2;display:block;width:100%;height:95px;object-fit:contain;background:white;border-radius:5px}
-.ad-card-body{grid-column:2;grid-row:2;padding:0}
-.ad-label{display:inline-block;margin:0 6px 5px 0;padding:2px 6px;border-radius:3px;background:#fef3c7;color:#854d0e;font-size:10px;font-weight:bold}
-.ad-link{display:inline-block;background:var(--blue);color:white;padding:6px 10px;border-radius:5px;font-size:12px;font-weight:bold}
-.ad-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
-.ad-controls button{background:var(--navy);color:white;border:0;border-radius:5px;padding:5px 10px}
-.ad-dots{color:var(--muted);font-size:12px}
-.side-ad-section{margin-bottom:18px}
-.side-ad-section .ad-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0}
-.side-ad-section .ad-card h3{order:1;font-size:15px}
-.side-ad-section .ad-card img{order:0;width:100%;height:145px;grid-column:auto;grid-row:auto;object-fit:contain}
-.side-ad-section .ad-card-body{order:2}
-.middle-ad-section{grid-column:1 / -1}
-.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
-.featured{position:relative;min-height:350px;border-radius:12px;overflow:hidden;background:#173b5f;color:white;display:flex;align-items:flex-end}
-.featured>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.featured:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,rgba(0,0,0,.85));pointer-events:none}
-.featured-content{position:relative;z-index:1;padding:25px;width:100%}
-.pill{display:inline-block;background:var(--gold);color:#172033;padding:4px 9px;border-radius:4px;font-size:12px;font-weight:bold}
-.featured h2{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:12px 0}
-.featured p{margin:0 0 12px}
-.meta{color:var(--muted);font-size:12px}
-.featured .meta{color:#e2e8f0}
-.hero-controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.hero-controls button{border:1px solid #ffffff99;background:#ffffff22;color:white;border-radius:5px;padding:6px 12px}
-.side-stories{display:grid;grid-template-rows:1fr 1fr;gap:18px}
-.side-story{display:grid;grid-template-columns:42% 1fr;background:white;border-radius:10px;overflow:hidden;min-height:160px}
-.side-story img{width:100%;height:100%;min-height:160px;object-fit:cover;background:#dbe4ee}
-.side-story div{padding:13px}
-.side-story h3{font-size:17px;line-height:1.35;margin:7px 0}
-.category-strip{display:flex;gap:9px;overflow-x:auto;padding:18px 0}
-.category-strip button{border:1px solid #cbd5e1;background:white;padding:9px 15px;border-radius:25px;white-space:nowrap}
-.category-strip button.active,.category-strip button:hover{background:var(--navy);color:white;border-color:var(--navy)}
-.news-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;margin-top:15px}
-.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.news-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 9px #0f172a0b;min-width:0}
-.news-card img{display:block;width:100%;height:195px;object-fit:cover;background:#dbe4ee}
-.news-card-body{padding:15px}
-.news-card h3{font-size:19px;line-height:1.35;margin:8px 0}
-.news-card p{margin:0 0 12px;color:#475569;font-size:14px}
-.news-card h3 a:hover{color:var(--blue)}
-.category-tag{color:var(--blue);font-size:12px;font-weight:bold;text-transform:uppercase}
-.sidebar-box{background:white;padding:18px;border-radius:10px;margin-bottom:18px}
-.sidebar-box h3{color:var(--navy);margin:0 0 12px;border-bottom:2px solid var(--gold);padding-bottom:8px}
-.side-link{display:block;padding:10px 0;border-bottom:1px solid #e2e8f0;font-weight:bold;font-size:14px}
-.side-link:last-child{border-bottom:0}
-.side-link:hover{color:var(--blue)}
-.status{background:white;border-radius:9px;padding:20px;margin:15px 0;color:var(--muted)}
-.load-more{display:block;margin:22px auto;border:0;background:var(--navy);color:white;padding:12px 22px;border-radius:7px}
-.article-view{background:white;padding:clamp(18px,4vw,40px);border-radius:12px;margin-top:20px}
-.article-view h1{color:var(--navy);font-size:clamp(26px,4vw,40px);line-height:1.2}
-.article-view img{width:100%;max-height:500px;object-fit:contain;border-radius:9px;margin:15px 0}
-.article-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;transition:font-size .2s;line-height:1.85}
-.article-body a{color:var(--blue);text-decoration:underline}
-.back-button{background:var(--navy);color:white;border:0;border-radius:6px;padding:10px 15px}
-footer{background:#061c36;color:white;padding:30px 0;margin-top:30px}
-footer p{color:#cbd5e1}
-footer a{color:#f2b632}
-.article-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;padding:13px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
-.article-actions button,.article-actions a{display:inline-block;border:0;border-radius:6px;background:var(--navy);color:white;padding:8px 12px;font-size:13px;font-weight:bold;text-decoration:none}
-.article-actions .share-whatsapp{background:#16834a}
-.article-actions .share-facebook{background:#1877f2}
-.article-actions .share-x{background:#111827}
-.article-extra{margin-top:28px}
-.article-extra h2{color:var(--navy);font-size:22px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
-.article-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.comment-form{display:grid;gap:10px;max-width:700px;margin:15px 0 22px}
-.comment-form input,.comment-form textarea{width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:11px;font:inherit}
-.comment-form textarea{min-height:110px;resize:vertical}
-.comment-form button{justify-self:start;border:0;border-radius:6px;background:var(--navy);color:white;padding:10px 16px;font-weight:bold}
-.comment-note{color:var(--muted);font-size:13px}
-.comment-item{padding:13px 0;border-bottom:1px solid #e2e8f0}
-.comment-item strong{color:var(--navy)}
-.comment-item p{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.reader-tools{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0;align-items:center}
-.reader-tools button{border:1px solid #cbd5e1;background:#f8fafc;color:#092b52;border-radius:6px;padding:7px 11px;font-weight:bold}
-.article-stats{display:flex;flex-wrap:wrap;gap:15px;color:var(--muted);font-size:13px;margin:12px 0}
-.article-stats span{white-space:nowrap}
-.most-read-number{display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;background:var(--gold);color:var(--navy);border-radius:50%;margin-right:8px}
-.bookmark-link{display:block;padding:9px 0;border-bottom:1px solid #e2e8f0;font-size:14px;font-weight:bold}
-.bookmark-link:last-child{border-bottom:0}
-.feature-label{display:inline-block;background:#b91c1c;color:white;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:bold;margin-right:5px}
-.breaking-section{background:#fff;border-left:5px solid #c62828;padding:15px;border-radius:9px;margin:0 0 22px}
-.breaking-section .section-heading h2{color:#b91c1c}
-.breaking-list{display:flex;gap:12px;overflow-x:auto;padding-bottom:5px}
-.breaking-item{background:#fff7f7;border:1px solid #fee2e2;border-radius:8px;padding:12px;min-width:230px;max-width:300px;flex:1}
-.breaking-item a{font-weight:bold;display:block;line-height:1.4}
-.breaking-item .meta{margin-top:7px}
-.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:9px;background:#111;margin:12px 0}
-.video-badge{display:inline-block;background:#b91c1c;color:white;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:bold}
-.reading-progress{position:fixed;top:0;left:0;width:100%;height:4px;background:transparent;z-index:9999;pointer-events:none}
-.reading-progress span{display:block;height:100%;width:0;background:var(--gold)}
-.reading-time{font-size:13px;color:var(--muted);margin:8px 0}
-.video-section,.trending-section{margin:25px 0}
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.video-card{background:white;border-radius:10px;padding:12px;overflow:hidden}
-.video-card h3{font-size:16px;margin:7px 0}
-body.dark-mode{--light:#101827;--text:#e5e7eb;--muted:#a8b4c5;background:#101827;color:#e5e7eb}
-body.dark-mode .brand-row,body.dark-mode .news-card,body.dark-mode .sidebar-box,body.dark-mode .article-view,body.dark-mode .ad-card,body.dark-mode .advertisements-section,body.dark-mode .side-story,body.dark-mode .breaking-section,body.dark-mode .video-card{background:#1e293b;color:#e5e7eb;border-color:#334155}
-body.dark-mode .brand h1,body.dark-mode .section-heading h2,body.dark-mode .news-card h3,body.dark-mode .sidebar-box h3,body.dark-mode .article-view h1,body.dark-mode .article-extra h2,body.dark-mode .side-story h3,body.dark-mode .comment-item strong{color:#f8fafc}
-body.dark-mode .news-card p,body.dark-mode .article-view p{color:#cbd5e1}
-body.dark-mode .reader-tools button{background:#334155;color:white;border-color:#475569}
-body.dark-mode .side-link,body.dark-mode .bookmark-link{border-color:#334155}
-body.dark-mode .breaking-item{background:#3b2027;border-color:#71313d}
-body.dark-mode .breaking-item a{color:#fff}
-@media(max-width:800px){.hero-grid,.news-layout{grid-template-columns:1fr}.side-stories{grid-template-columns:1fr 1fr;grid-template-rows:auto}.side-story{grid-template-columns:1fr}.side-story img{height:130px;min-height:130px}}
-@media(max-width:540px){.brand-row .container{align-items:flex-start;flex-direction:column}.search{width:100%}.side-stories,.news-grid,.video-grid{grid-template-columns:1fr}.featured{min-height:330px}.side-story{grid-template-columns:38% 1fr}.side-story img{height:100%;min-height:140px}.news-card img{height:210px}.advertisements-section{padding:9px}.ad-card{grid-template-columns:105px minmax(0,1fr);gap:9px;padding:8px}.ad-card img{height:80px}.ad-card h3{font-size:14px}.side-ad-section .ad-card img{height:120px}.article-related-grid{grid-template-columns:1fr}.article-actions button,.article-actions a{padding:8px 10px}.breaking-item{min-width:210px}}
+.page{max-width:1200px;margin:0 auto;background:var(--page);box-shadow:0 0 24px #0002;min-height:100vh}
+.container{width:auto;margin:0;padding-left:32px;padding-right:32px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--head);line-height:1.25;overflow-wrap:anywhere}
 
-/* Isura nshya */
-:root{--light:#f4f5f7;--red:#c1121f;--navy:#0b1f36}
-body{background:#fff}
-.topbar{background:var(--navy);color:#cbd5e1}.topbar .container{align-items:center}
-.langs{display:flex;gap:4px}.langs button{background:none;border:1px solid #475569;color:#cbd5e1;border-radius:3px;padding:2px 9px;font-size:12px}.langs button.active{background:#fff;color:var(--navy);font-weight:bold}
-.brand-row{padding:16px 0}.brand-row .container{flex-direction:column;gap:12px}.brand{text-align:center}
-.brand h1,.section-heading h2,.featured h2,.side-story h3,.news-card h3,.article-view h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:0}
-.brand h1 span{color:var(--red)}
-.header-actions{justify-content:center}.admin-button{background:none;border:1px solid #cbd5e1;padding:8px 12px}
-.search input{border-radius:3px 0 0 3px}.search button{background:var(--navy);border-radius:0 3px 3px 0}
-nav{background:#fff;color:var(--navy);position:sticky;top:0;z-index:50;border-top:1px solid #ddd;border-bottom:3px solid var(--navy)}
-.nav-inner{justify-content:safe center}.nav-inner button{color:var(--navy);font-size:12px;text-transform:uppercase}
-.nav-inner button:hover,.nav-inner button.active{background:var(--navy);color:#fff}
-.ticker{background:#fef2f2;color:#172033;font-weight:normal}.ticker-label{background:var(--red)}
-#homeView{display:flex;flex-direction:column}#homeView>*{order:6;min-width:0}
-#breakingSection{display:none}
-#homeView>.section-heading,.hero-grid{order:1}#advertisementsSection{order:2;margin:24px 0 0}.news-layout{order:3;margin-top:26px}.trending-section{order:4}#videoSection{order:5}
-#homeView>.section-heading,.category-strip{display:none}
-.section-heading{border-top:3px solid var(--navy);padding-top:8px}.section-heading:after{display:none}
-.hero-grid{grid-template-columns:2fr 1fr;gap:24px;align-items:start}
-.featured{display:block;min-height:0;background:none;color:inherit;border-radius:0}.featured:after{display:none}
-.featured>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.featured-content{padding:12px 0}.featured h2{margin:6px 0}.featured p{color:var(--muted)}.featured .meta{color:var(--muted)}
-.pill{background:none;padding:0;color:var(--red);text-transform:uppercase}
+.topbar{background:var(--navy);color:#cbd5e1;font-size:12px;padding-top:0}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:7px;padding-bottom:7px}
+.langs{display:flex;gap:4px}
+.langs button{background:none;border:1px solid #47566b;color:#cbd5e1;border-radius:3px;padding:2px 10px;font-size:12px}
+.langs button.active{background:#fff;color:var(--navy);font-weight:bold}
+.brand-row .container{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
+.brand{grid-column:2;grid-row:1;text-align:center}
+.brand h1{margin:0;font-size:36px}.brand h1 span{color:var(--red)}
+.brand p{margin:0;color:var(--muted);font-size:12px}
+.search{grid-column:1;grid-row:1;display:flex;max-width:280px}
+.search input{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);background:var(--soft);border-radius:4px 0 0 4px}
+.search button{border:0;background:var(--navy);color:#fff;padding:0 12px;border-radius:0 4px 4px 0;font-size:13px}
+.header-actions{grid-column:3;grid-row:1;justify-self:end}
+.admin-button{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:4px;padding:8px 12px;font-size:13px}
+nav{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:3px solid var(--red)}
+.nav-inner{display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding-left:12px;padding-right:12px}
+.nav-inner button{white-space:nowrap;background:none;border:0;color:#fff;padding:12px 13px;font-size:12px;font-weight:bold;text-transform:uppercase}
+.nav-inner button.active,.nav-inner button:hover{background:var(--red)}
+.ticker{border-bottom:1px solid var(--line);background:var(--soft);font-size:14px}
+.ticker .container{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.ticker-label{background:#c1121f;color:#fff;font-size:11px;font-weight:bold;padding:3px 9px;border-radius:2px;white-space:nowrap}
+#tickerText{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+main.container{padding-top:24px;padding-bottom:40px}
+
+#homeView{display:flex;flex-direction:column;gap:34px}
+#homeView>*{min-width:0;margin:0}
+#homeView>.section-heading,#breakingSection,.category-strip{display:none}
+#advertisementsSection{order:1}.hero-grid{order:2}.news-layout{order:3}#categorySections{order:4}.trending-section{order:5}#videoSection{order:6}
+#homeView.filtered .hero-grid,#homeView.filtered #categorySections,#homeView.filtered .trending-section,#homeView.filtered #videoSection{display:none}
+.section-heading{border-top:3px solid var(--head);padding-top:8px;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section-heading h2{margin:0;font-size:20px}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+.featured>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}
+.featured h2{font-size:30px;margin:8px 0}
+.featured p{margin:0 0 8px;color:var(--muted)}
 .hero-controls{display:none}
-.side-stories{display:block}
-.side-story{display:grid;grid-template-columns:110px 1fr;gap:12px;min-height:0;border-radius:0;background:none;border-bottom:1px solid #e5e7eb;padding-bottom:13px;margin-bottom:13px}
-.side-story img{height:80px;min-height:0}.side-story div{padding:0}.side-story h3{font-size:15px;margin:3px 0}
-.category-tag{color:var(--red)}
-.news-card{border-radius:0;box-shadow:none;background:none}.news-card-body{padding:10px 0}
-.sidebar-box{border-radius:0;border-top:3px solid var(--navy);padding:12px 0}.sidebar-box h3{border-bottom:0}
-aside>.sidebar-box:first-child,#sideAdSection3,#sideAdSection4{display:none}
-@media(min-width:900px){#trendingGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#trendingGrid p{display:none}#trendingGrid img{height:140px}}
-body.dark-mode{background:#101827}
-body.dark-mode nav,body.dark-mode .ticker{background:#1e293b;color:#f8fafc;border-color:#334155}
-body.dark-mode .nav-inner button,body.dark-mode .admin-button{color:#f8fafc}
-body.dark-mode .news-card,body.dark-mode .side-story,body.dark-mode .sidebar-box{background:none}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.side-story{grid-template-columns:110px 1fr}.side-story img{height:80px;min-height:0}}
-@media(max-width:540px){.brand-row .container{align-items:center}.brand h1{font-size:23px}.side-story{grid-template-columns:110px 1fr}.side-story img{height:80px;min-height:0}}
+.pill,.category-tag{color:var(--red);font-size:11px;font-weight:bold;text-transform:uppercase}
+.pill{display:inline-block;margin-top:12px}
+.meta{color:var(--muted);font-size:12px}
+.side-story{display:grid;grid-template-columns:108px minmax(0,1fr);gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.side-story:last-child{border:0;margin:0}
+.side-story img{display:block;width:108px;height:78px;object-fit:cover;background:var(--soft)}
+.side-story h3{font-size:15px;margin:2px 0 4px}
+
+.news-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+.news-card,.video-card{min-width:0}
+.news-card img,.video-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}
+.news-card-body{padding-top:8px}
+.news-card h3,.video-card h3{font-size:17px;margin:5px 0}
+.news-card p{margin:0 0 6px;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-card h3 a:hover,.side-story h3 a:hover,.featured h2 a:hover{color:var(--blue)}
+#trendingGrid,#categorySections .news-grid,.video-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#trendingGrid p,#categorySections p{display:none}
+#categorySections{display:flex;flex-direction:column;gap:34px}
+#categorySections:empty{display:none}
+.more{background:none;border:0;color:var(--red);font-size:12px;font-weight:bold}
+.video-grid{display:grid;gap:18px}
+
+.sidebar-box{border-top:3px solid var(--head);padding-top:8px;margin-bottom:28px}
+.sidebar-box h3{margin:0 0 6px;font-size:17px}
+aside>.sidebar-box:first-of-type{display:none}
+.side-link,.bookmark-link{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-weight:bold;font-size:13px}
+.most-read-number{display:inline-block;margin-right:8px;color:var(--red);font:bold 20px Georgia,serif}
+
+.advertisements-section{min-width:0;text-align:center}
+.advertisements-section .section-heading{display:none}
+#advertisementsSection{background:var(--soft);padding:10px;border:1px solid var(--line)}
+.side-ad-section{background:var(--soft);padding:10px;border:1px solid var(--line);margin-bottom:28px}
+.middle-ad-section{grid-column:1/-1;background:var(--soft);padding:10px;border:1px solid var(--line)}
+.ad-card{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ad-card>a{display:block;width:100%}
+.ad-card img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;margin:auto}
+.side-ad-section .ad-card img{max-height:320px}
+.ad-card h3{margin:0;font-size:15px;order:2}
+.ad-card-body{order:3;display:flex;gap:8px;align-items:center}
+.ad-label{color:var(--muted);font-size:10px;text-transform:uppercase}
+.ad-link{color:var(--blue);font-size:12px;font-weight:bold}
+.ad-controls{display:flex;justify-content:center;gap:14px;margin-top:6px;font-size:12px}
+.ad-controls button{background:none;border:0;color:var(--muted)}
+
+.status{background:var(--soft);padding:20px;margin-bottom:16px;color:var(--muted)}
+.load-more{display:block;margin:26px auto 0;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:11px 24px}
+
+.article-view{max-width:780px;margin:0 auto}
+.article-view h1{font-size:34px;margin:8px 0}
+.article-view img{display:block;width:100%;max-height:520px;object-fit:contain;margin:16px 0;background:var(--soft)}
+.article-view .news-card img{aspect-ratio:16/10;object-fit:cover;margin:0}
+.article-body{white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.8 Georgia,"Times New Roman",serif}
+.back-button{background:none;border:1px solid var(--line);border-radius:4px;padding:8px 14px;margin-bottom:16px}
+.reading-time{color:var(--muted);font-size:13px}
+.article-stats{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;margin:10px 0}
+.reader-tools,.article-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.reader-tools button{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:7px 12px}
+.article-actions{border-block:1px solid var(--line);padding:12px 0}
+.article-actions a,.article-actions button{border:0;border-radius:4px;background:var(--navy);color:#fff;padding:8px 12px;font-size:13px}
+.article-actions .share-whatsapp{background:#16834a}.article-actions .share-facebook{background:#1877f2}
+.article-extra{margin-top:36px}
+.article-extra h2{font-size:20px;border-top:3px solid var(--head);padding-top:8px}
+.comment-form{display:grid;gap:10px}
+.comment-form input,.comment-form textarea{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:11px}
+.comment-form textarea{min-height:110px}
+.comment-form button{justify-self:start;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:10px 18px}
+.comment-note{color:var(--muted);font-size:13px}
+.comment-item{border-bottom:1px solid var(--line);padding:10px 0}
+.video-frame{width:100%;aspect-ratio:16/9;border:0}
+.video-badge{display:inline-block;background:#c1121f;color:#fff;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:2px}
+.reading-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:99;pointer-events:none}
+.reading-progress span{display:block;height:100%;width:0;background:var(--gold)}
+
+footer{background:var(--navy);color:#cbd5e1;font-size:13px}
+footer .container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;padding-top:30px;padding-bottom:20px}
+footer h2,footer h3{color:#fff;margin:0 0 8px}footer h2{font-size:20px}footer h3{font-size:15px}
+footer a{display:block;padding:3px 0;color:#cbd5e1}footer a:hover{color:var(--gold)}
+footer .copy{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:12px;margin:0}
+
+@media(max-width:900px){.hero-grid,.news-layout{grid-template-columns:minmax(0,1fr)}#trendingGrid,#categorySections .news-grid,.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.container{padding-left:14px;padding-right:14px}
+.brand-row .container{grid-template-columns:minmax(0,1fr) auto;padding-top:12px;padding-bottom:12px}
+.brand{grid-column:1/-1;grid-row:1}.brand h1{font-size:25px}
+.search{grid-column:1;grid-row:2;max-width:none}.header-actions{grid-column:2;grid-row:2}
+.featured h2{font-size:22px}.article-view h1{font-size:25px}
+.news-grid{grid-template-columns:minmax(0,1fr)}
+#trendingGrid,#categorySections .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+#trendingGrid h3,#categorySections h3{font-size:14px}
+footer .container{grid-template-columns:1fr 1fr}footer .container>div:first-child{grid-column:1/-1}
+}
 </style>
 <script type="application/ld+json" id="organizationSchema">
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"ISANO KIGALI NEWS","description":"Amakuru agezweho mu Rwanda no ku isi.","inLanguage":"rw","url":"./"}
@@ -222,6 +178,7 @@ body.dark-mode .news-card,body.dark-mode .side-story,body.dark-mode .sidebar-box
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
+<div class="page">
 <div class="topbar"><div class="container"><span id="today"></span><span class="langs"><button type="button" data-lang="rw">RW</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></span></div></div>
 <header class="brand-row"><div class="container">
 <a class="brand" href="./"><h1>ISANO <span>KIGALI</span> NEWS</h1><p>Amakuru agezweho mu Rwanda no ku isi</p></a>
@@ -256,6 +213,8 @@ body.dark-mode .news-card,body.dark-mode .side-story,body.dark-mode .sidebar-box
 
 <div class="category-strip"><button class="active" data-category="all">Byose</button><button data-category="amakuru">Amakuru</button><button data-category="ikoranabuhanga">Ikoranabuhanga</button><button data-category="uburezi">Uburezi</button><button data-category="ubuzima">Ubuzima</button><button data-category="imikino">Imikino</button><button data-category="imyidagaduro">Imyidagaduro</button><button data-category="ubucuruzi">Ubucuruzi</button><button data-category="amahanga">Amahanga</button></div>
 
+<div id="categorySections"></div>
+
 <div class="news-layout"><section><div class="section-heading"><h2 id="newsHeading">Amakuru aheruka</h2></div><div id="newsStatus" class="status">Turimo kuzana amakuru...</div><div id="newsGrid" class="news-grid"></div><button id="loadMore" class="load-more hidden">Reba andi makuru</button></section>
 <aside>
 <div class="sidebar-box"><h3>Ibyiciro</h3>
@@ -271,12 +230,18 @@ body.dark-mode .news-card,body.dark-mode .side-story,body.dark-mode .sidebar-box
 </section>
 <section id="articleView" class="article-view hidden"><button class="back-button" id="backButton">← Subira ku makuru</button><div id="articleContent"></div></section>
 </main>
-<footer><div class="container"><h2>ISANO KIGALI NEWS</h2><p>Amakuru agezweho mu Rwanda no ku isi.</p><p>© <span id="year"></span> ISANO KIGALI NEWS. Uburenganzira bwose burabitswe.</p></div></footer>
+<footer><div class="container">
+<div><h2>ISANO KIGALI NEWS</h2><p>Amakuru agezweho mu Rwanda no ku isi.</p></div>
+<div><h3>Ibyiciro</h3><a href="#" data-category="amakuru">Amakuru</a><a href="#" data-category="imikino">Imikino</a><a href="#" data-category="ubuzima">Ubuzima</a><a href="#" data-category="uburezi">Uburezi</a><a href="#" data-category="ubucuruzi">Ubucuruzi</a></div>
+<div><h3>Ubuyobozi</h3><a href="admin.html">Admin</a><a href="#" id="toTop">Subira hejuru ↑</a></div>
+<p class="copy">© <span id="year"></span> ISANO KIGALI NEWS. <span>Uburenganzira bwose burabitswe.</span></p>
+</div></footer>
+</div>
 
 <script>
 (() => {
 'use strict';
-const T={"Amakuru yose": ["All news", "Toute l’actualité"], "Byose": ["All", "Tout"], "Amakuru": ["News", "Actualité"], "Ikoranabuhanga": ["Technology", "Technologie"], "Uburezi": ["Education", "Éducation"], "Ubuzima": ["Health", "Santé"], "Imikino": ["Sports", "Sports"], "Imyidagaduro": ["Entertainment", "Divertissement"], "Ubucuruzi": ["Business", "Économie"], "Amahanga": ["World", "Monde"], "Amakuru yo mu mahanga": ["World news", "Actualité mondiale"], "Amakuru agezweho mu Rwanda no ku isi": ["Latest news from Rwanda and the world", "L’actualité du Rwanda et du monde"], "Amakuru agezweho mu Rwanda no ku isi.": ["Latest news from Rwanda and the world.", "L’actualité du Rwanda et du monde."], "Shakisha amakuru...": ["Search news...", "Rechercher..."], "Shakisha": ["Search", "Chercher"], "🌙 Dark mode": ["🌙 Dark mode", "🌙 Mode sombre"], "☀️ Light mode": ["☀️ Light mode", "☀️ Mode clair"], "AMAKURU": ["NEWS", "INFOS"], "Turimo gutegura amakuru agezweho...": ["Loading the latest news...", "Chargement de l’actualité..."], "Kwamamaza": ["Advertisement", "Publicité"], "← Ibanza": ["← Previous", "← Précédent"], "Ikurikira →": ["Next →", "Suivant →"], "Itangazo": ["Advertisement", "Annonce"], "Reba itangazo": ["View ad", "Voir l’annonce"], "🔥 Amakuru akunzwe cyane": ["🔥 Trending", "🔥 Les plus populaires"], "▶ Amakuru ari muri Video": ["▶ Video news", "▶ Actualité en vidéo"], "Amakuru aheruka": ["Latest news", "Dernières nouvelles"], "Ibyavuye mu gushakisha": ["Search results", "Résultats de recherche"], "Turimo kuzana amakuru...": ["Loading news...", "Chargement..."], "Nyamuneka tegereza gato.": ["Please wait.", "Veuillez patienter."], "Reba andi makuru": ["Load more", "Voir plus"], "Ibyiciro": ["Categories", "Rubriques"], "Amakuru mashya": ["Recent news", "Nouveautés"], "Inkuru zasomwe cyane": ["Most read", "Les plus lus"], "Inkuru wabitse": ["Saved articles", "Articles enregistrés"], "Turimo kuyazana...": ["Loading...", "Chargement..."], "Turimo kuzana inkuru zasomwe cyane...": ["Loading...", "Chargement..."], "Nta nkuru urabika.": ["No saved articles.", "Aucun article enregistré."], "Inkuru zasomwe cyane zizagaragara hano.": ["Most read articles will appear here.", "Les articles les plus lus apparaîtront ici."], "Nta nkuru zirakunzwe kugeza ubu.": ["No trending articles yet.", "Aucun article populaire pour le moment."], "Amakuru arategurwa": ["News coming soon", "Actualité bientôt disponible"], "Inkuru zatangajwe zizagaragara hano.": ["Published articles will appear here.", "Les articles publiés apparaîtront ici."], "← Subira ku makuru": ["← Back to news", "← Retour aux actualités"], "Uburenganzira bwose burabitswe.": ["All rights reserved.", "Tous droits réservés."], "🤍 Kunda iyi nkuru": ["🤍 Like", "🤍 J’aime"], "❤️ Wakunze iyi nkuru": ["❤️ Liked", "❤️ Aimé"], "🔖 Bika iyi nkuru": ["🔖 Save", "🔖 Enregistrer"], "✅ Wabitse iyi nkuru": ["✅ Saved", "✅ Enregistré"], "▶ REBA VIDEO": ["▶ WATCH VIDEO", "▶ REGARDER"], "📤 Sangiza": ["📤 Share", "📤 Partager"], "📋 Koporora link": ["📋 Copy link", "📋 Copier le lien"], "Izindi nkuru wakunda": ["You may also like", "À lire aussi"], "Ibitekerezo by'abasomyi": ["Readers’ comments", "Commentaires"], "Turimo kuzana ibitekerezo...": ["Loading comments...", "Chargement des commentaires..."], "Amazina yawe": ["Your name", "Votre nom"], "Andika igitekerezo cyawe...": ["Write your comment...", "Écrivez votre commentaire..."], "Ohereza igitekerezo": ["Send comment", "Envoyer"], "Ohereza...": ["Sending...", "Envoi..."], "Igitekerezo cyawe kizagaragara nyuma yo kwemezwa n'ubuyobozi bwa ISANO KIGALI NEWS.": ["Your comment will appear after approval.", "Votre commentaire apparaîtra après validation."], "Nta bitekerezo byemejwe biratangazwa kuri iyi nkuru. Ba uwa mbere utanga igitekerezo.": ["No comments yet. Be the first.", "Pas encore de commentaires. Soyez le premier."], "Ibitekerezo ntibyashoboye kuzana ubu. Ongera ugerageze nyuma.": ["Comments could not be loaded.", "Impossible de charger les commentaires."], "Nta makuru mashya arahari.": ["No recent news.", "Aucune nouvelle récente."], "Nta nkuru yatangajwe ibonetse. Reba niba inkuru muri Admin zashyizwe ahagaragara.": ["No published articles yet.", "Aucun article publié."], "Nta nkuru ibonetse muri iki cyiciro cyangwa ijyanye n’ijambo washakishije.": ["No articles found.", "Aucun article trouvé."], "Ntibyashobokaga kuzana amakuru.": ["Could not load the news.", "Impossible de charger l’actualité."], "Ntibyakunze kuzana amakuru muri Supabase. Reba internet, Supabase URL/key na RLS.": ["Could not load the news. Check your connection.", "Impossible de charger l’actualité. Vérifiez votre connexion."], "Nta nkuru nshya zatangajwe kugeza ubu.": ["No news yet.", "Pas encore de nouvelles."], "Nta bisobanuro birambuye byashyizweho.": ["No details.", "Aucun détail."], "Soma inkuru": ["Read more", "Lire"], "Link y’iyi nkuru yakoporowe.": ["Link copied.", "Lien copié."], "Link y’iyi nkuru yakoporowe neza!": ["Link copied!", "Lien copié !"], "Like ntiyabashije kubikwa. Ongera ugerageze.": ["Your like was not saved. Try again.", "Échec. Réessayez."], "Uzuza amazina n’igitekerezo cyawe.": ["Enter your name and comment.", "Saisissez votre nom et commentaire."], "Urakoze! Igitekerezo cyawe cyakiriwe. Kizagaragara nyuma yo kwemezwa.": ["Thank you! Your comment will appear after approval.", "Merci ! Votre commentaire apparaîtra après validation."]};
+const T={"Amakuru yose": ["All news", "Toute l’actualité"], "Byose →": ["See all →", "Tout voir →"], "Ubuyobozi": ["Management", "Gestion"], "Subira hejuru ↑": ["Back to top ↑", "Haut de page ↑"], "Byose": ["All", "Tout"], "Amakuru": ["News", "Actualité"], "Ikoranabuhanga": ["Technology", "Technologie"], "Uburezi": ["Education", "Éducation"], "Ubuzima": ["Health", "Santé"], "Imikino": ["Sports", "Sports"], "Imyidagaduro": ["Entertainment", "Divertissement"], "Ubucuruzi": ["Business", "Économie"], "Amahanga": ["World", "Monde"], "Amakuru yo mu mahanga": ["World news", "Actualité mondiale"], "Amakuru agezweho mu Rwanda no ku isi": ["Latest news from Rwanda and the world", "L’actualité du Rwanda et du monde"], "Amakuru agezweho mu Rwanda no ku isi.": ["Latest news from Rwanda and the world.", "L’actualité du Rwanda et du monde."], "Shakisha amakuru...": ["Search news...", "Rechercher..."], "Shakisha": ["Search", "Chercher"], "🌙 Dark mode": ["🌙 Dark mode", "🌙 Mode sombre"], "☀️ Light mode": ["☀️ Light mode", "☀️ Mode clair"], "AMAKURU": ["NEWS", "INFOS"], "Turimo gutegura amakuru agezweho...": ["Loading the latest news...", "Chargement de l’actualité..."], "Kwamamaza": ["Advertisement", "Publicité"], "← Ibanza": ["← Previous", "← Précédent"], "Ikurikira →": ["Next →", "Suivant →"], "Itangazo": ["Advertisement", "Annonce"], "Reba itangazo": ["View ad", "Voir l’annonce"], "🔥 Amakuru akunzwe cyane": ["🔥 Trending", "🔥 Les plus populaires"], "▶ Amakuru ari muri Video": ["▶ Video news", "▶ Actualité en vidéo"], "Amakuru aheruka": ["Latest news", "Dernières nouvelles"], "Ibyavuye mu gushakisha": ["Search results", "Résultats de recherche"], "Turimo kuzana amakuru...": ["Loading news...", "Chargement..."], "Nyamuneka tegereza gato.": ["Please wait.", "Veuillez patienter."], "Reba andi makuru": ["Load more", "Voir plus"], "Ibyiciro": ["Categories", "Rubriques"], "Amakuru mashya": ["Recent news", "Nouveautés"], "Inkuru zasomwe cyane": ["Most read", "Les plus lus"], "Inkuru wabitse": ["Saved articles", "Articles enregistrés"], "Turimo kuyazana...": ["Loading...", "Chargement..."], "Turimo kuzana inkuru zasomwe cyane...": ["Loading...", "Chargement..."], "Nta nkuru urabika.": ["No saved articles.", "Aucun article enregistré."], "Inkuru zasomwe cyane zizagaragara hano.": ["Most read articles will appear here.", "Les articles les plus lus apparaîtront ici."], "Nta nkuru zirakunzwe kugeza ubu.": ["No trending articles yet.", "Aucun article populaire pour le moment."], "Amakuru arategurwa": ["News coming soon", "Actualité bientôt disponible"], "Inkuru zatangajwe zizagaragara hano.": ["Published articles will appear here.", "Les articles publiés apparaîtront ici."], "← Subira ku makuru": ["← Back to news", "← Retour aux actualités"], "Uburenganzira bwose burabitswe.": ["All rights reserved.", "Tous droits réservés."], "🤍 Kunda iyi nkuru": ["🤍 Like", "🤍 J’aime"], "❤️ Wakunze iyi nkuru": ["❤️ Liked", "❤️ Aimé"], "🔖 Bika iyi nkuru": ["🔖 Save", "🔖 Enregistrer"], "✅ Wabitse iyi nkuru": ["✅ Saved", "✅ Enregistré"], "▶ REBA VIDEO": ["▶ WATCH VIDEO", "▶ REGARDER"], "📤 Sangiza": ["📤 Share", "📤 Partager"], "📋 Koporora link": ["📋 Copy link", "📋 Copier le lien"], "Izindi nkuru wakunda": ["You may also like", "À lire aussi"], "Ibitekerezo by'abasomyi": ["Readers’ comments", "Commentaires"], "Turimo kuzana ibitekerezo...": ["Loading comments...", "Chargement des commentaires..."], "Amazina yawe": ["Your name", "Votre nom"], "Andika igitekerezo cyawe...": ["Write your comment...", "Écrivez votre commentaire..."], "Ohereza igitekerezo": ["Send comment", "Envoyer"], "Ohereza...": ["Sending...", "Envoi..."], "Igitekerezo cyawe kizagaragara nyuma yo kwemezwa n'ubuyobozi bwa ISANO KIGALI NEWS.": ["Your comment will appear after approval.", "Votre commentaire apparaîtra après validation."], "Nta bitekerezo byemejwe biratangazwa kuri iyi nkuru. Ba uwa mbere utanga igitekerezo.": ["No comments yet. Be the first.", "Pas encore de commentaires. Soyez le premier."], "Ibitekerezo ntibyashoboye kuzana ubu. Ongera ugerageze nyuma.": ["Comments could not be loaded.", "Impossible de charger les commentaires."], "Nta makuru mashya arahari.": ["No recent news.", "Aucune nouvelle récente."], "Nta nkuru yatangajwe ibonetse. Reba niba inkuru muri Admin zashyizwe ahagaragara.": ["No published articles yet.", "Aucun article publié."], "Nta nkuru ibonetse muri iki cyiciro cyangwa ijyanye n’ijambo washakishije.": ["No articles found.", "Aucun article trouvé."], "Ntibyashobokaga kuzana amakuru.": ["Could not load the news.", "Impossible de charger l’actualité."], "Ntibyakunze kuzana amakuru muri Supabase. Reba internet, Supabase URL/key na RLS.": ["Could not load the news. Check your connection.", "Impossible de charger l’actualité. Vérifiez votre connexion."], "Nta nkuru nshya zatangajwe kugeza ubu.": ["No news yet.", "Pas encore de nouvelles."], "Nta bisobanuro birambuye byashyizweho.": ["No details.", "Aucun détail."], "Soma inkuru": ["Read more", "Lire"], "Link y’iyi nkuru yakoporowe.": ["Link copied.", "Lien copié."], "Link y’iyi nkuru yakoporowe neza!": ["Link copied!", "Lien copié !"], "Like ntiyabashije kubikwa. Ongera ugerageze.": ["Your like was not saved. Try again.", "Échec. Réessayez."], "Uzuza amazina n’igitekerezo cyawe.": ["Enter your name and comment.", "Saisissez votre nom et commentaire."], "Urakoze! Igitekerezo cyawe cyakiriwe. Kizagaragara nyuma yo kwemezwa.": ["Thank you! Your comment will appear after approval.", "Merci ! Votre commentaire apparaîtra après validation."]};
 let lang='rw';
 try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('isano_lang')||'rw'}catch(e){}
 if(lang!=='en'&&lang!=='fr')lang='rw';
@@ -425,6 +390,20 @@ function renderTrending(){
  }).slice(0,4);
  $('trendingGrid').innerHTML=trending.map(storyCard).join('')||'<p class="comment-note">Nta nkuru zirakunzwe kugeza ubu.</p>';
 }
+function renderSections(){
+ $('categorySections').innerHTML=Object.keys(categories).filter(key=>key!=='all').map(key=>{
+  const items=allNews.filter(item=>normalizeCategory(item.category)===key).slice(0,4);
+  if(!items.length)return '';
+  return `<section><div class="section-heading"><h2>${escapeHTML(categories[key])}</h2><button type="button" class="more" data-category="${key}">Byose →</button></div><div class="news-grid">${items.map(storyCard).join('')}</div></section>`;
+ }).join('');
+}
+let tickerTimer=null,tickerIndex=0;
+function startTicker(){
+ const box=$('tickerText'),items=allNews.slice(0,5);
+ if(!items.length)return;
+ const show=()=>{const item=items[tickerIndex%items.length];box.textContent=item.title;box.dataset.openArticle=item.id};
+ show();clearInterval(tickerTimer);tickerTimer=setInterval(()=>{tickerIndex++;show()},5000);
+}
 function renderVideos(){
  const videos=allNews.filter(item=>getVideo(item)).slice(0,4),section=$('videoSection');
  if(!videos.length){section.classList.add('hidden');return}
@@ -451,7 +430,7 @@ function renderAdCard(ad,container){
 }
 function renderMiddleAd(){
  const old=newsGrid.querySelector('.middle-ad-section');if(old)old.remove();
- if(!adItems.length||filteredNews.slice(0,visibleCount).length<4)return;
+ if(adItems.length<3||filteredNews.slice(0,visibleCount).length<4)return;
  const cards=newsGrid.querySelectorAll('.news-card');if(cards.length<4)return;
  const section=document.createElement('section');section.className='advertisements-section middle-ad-section';
  section.innerHTML='<div class="section-heading"><h2>Kwamamaza</h2></div><div class="advertisements-grid"></div>';
@@ -474,6 +453,7 @@ function applyFilters(){
   const text=`${item.title||''} ${item.summary||''} ${item.body||''} ${item.category||''}`.toLowerCase();
   return matchesCategory&&(!searchTerm||text.includes(searchTerm));
  });
+ $('homeView').classList.toggle('filtered',activeCategory!=='all'||!!searchTerm);
  renderNews();updateActiveCategory();
 }
 function showCategory(category){
@@ -633,8 +613,8 @@ function showAdvertisement(index){
 function renderSidebarAds(){
  for(let i=1;i<=4;i++){
   const section=$('sideAdSection'+i),grid=$('sideAdGrid'+i);
-  if(!adItems.length){section.classList.add('hidden');grid.replaceChildren();continue}
-  section.classList.remove('hidden');renderAdCard(adItems[(adIndex+i-1)%adItems.length],grid);
+  if(i>=adItems.length){section.classList.add('hidden');grid.replaceChildren();continue}
+  section.classList.remove('hidden');renderAdCard(adItems[(adIndex+i)%adItems.length],grid);
  }
 }
 async function loadAdvertisements(client){
@@ -669,7 +649,7 @@ async function loadNews(client){
   });
   allNews=(data||[]).filter(item=>item.title);
   $('tickerText').textContent=allNews[0]?allNews[0].title:'Nta nkuru nshya zatangajwe kugeza ubu.';
-  renderFeatured();renderBreaking();renderTrending();renderVideos();renderRecent();updateMostRead();updateBookmarksDisplay();applyFilters();startCarousel();
+  renderFeatured();renderBreaking();renderTrending();renderSections();startTicker();renderVideos();renderRecent();updateMostRead();updateBookmarksDisplay();applyFilters();startCarousel();
   const articleId=new URLSearchParams(window.location.search).get('id');
   if(articleId)openArticle(articleId,false);
  }catch(error){
@@ -700,6 +680,7 @@ $('backButton').addEventListener('click',()=>{
  if(readingScrollHandler)window.removeEventListener('scroll',readingScrollHandler);
  $('readingProgressBar').style.width='0%';window.scrollTo({top:0,behavior:'smooth'});
 });
+$('toTop').addEventListener('click',event=>{event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
 $('searchForm').addEventListener('submit',event=>{
  event.preventDefault();searchTerm=$('searchInput').value.trim().toLowerCase();visibleCount=8;
  $('homeView').classList.remove('hidden');$('articleView').classList.add('hidden');applyFilters();
