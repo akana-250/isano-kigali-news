@@ -171,6 +171,9 @@ footer .copy{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:12px;ma
 #trendingGrid h3,#categorySections h3{font-size:14px}
 footer .container{grid-template-columns:1fr 1fr}footer .container>div:first-child{grid-column:1/-1}
 }
+.brand h1 b{font-weight:inherit}.brand h1 span,.pill,.category-tag,.more,.most-read-number{color:var(--brand,var(--red))}
+nav{border-bottom-color:var(--brand,var(--red))}.nav-inner button.active,.nav-inner button:hover,.ticker-label{background:var(--brand,var(--red))}
+footer .about{white-space:pre-wrap}footer .contact a,footer .contact span{display:block}
 </style>
 <script type="application/ld+json" id="organizationSchema">
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"ISANO KIGALI NEWS","description":"Amakuru agezweho mu Rwanda no ku isi.","inLanguage":"rw","url":"./"}
@@ -703,10 +706,37 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(carouselTimer)clearInterval(carouselTimer);if(adTimer)clearInterval(adTimer)}
  else{startCarousel();if(adItems.length>1)adTimer=setInterval(()=>{showAdvertisement(adIndex+1);renderSidebarAds();renderMiddleAd()},7000)}
 });
+async function loadSettings(client){
+ try{
+  const {data,error}=await client.from('site_settings').select('data').eq('id',1).maybeSingle();
+  if(error||!data)return;
+  const c=data.data||{},root=document.documentElement.style,hex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
+  if(hex(c.color_main)){root.setProperty('--navy',c.color_main);if(!document.body.classList.contains('dark-mode'))document.body.style.setProperty('--head',c.color_main)}
+  if(hex(c.color_accent))root.setProperty('--brand',c.color_accent);
+  if(c.site_name){
+   const h=document.querySelector('.brand h1'),w=c.site_name.trim().split(/\s+/);h.textContent='';
+   w.forEach((word,i)=>{const span=document.createElement(i===1?'span':'b');span.textContent=word;h.append(span,' ')});
+   document.querySelector('footer h2').textContent=c.site_name;
+  }
+  if(c.tagline){document.querySelector('.brand p').textContent=c.tagline;document.querySelector('footer h2+p').textContent=c.tagline}
+  const first=document.querySelector('footer .container>div');
+  if(c.about){const p=document.createElement('p');p.className='about';p.textContent=c.about;first.append(p)}
+  const box=document.createElement('p');box.className='contact';
+  const add=(label,href)=>{const a=document.createElement(href?'a':'span');a.textContent=label;if(href){a.href=href;if(href.startsWith('http')){a.target='_blank';a.rel='noopener noreferrer'}}box.append(a)};
+  if(c.phone)add('📞 '+c.phone,'tel:'+c.phone.replace(/[^+\d]/g,''));
+  if(c.email)add('✉️ '+c.email,'mailto:'+c.email);
+  if(c.address)add('📍 '+c.address);
+  [['whatsapp','WhatsApp'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube']].forEach(([k,n])=>{const u=c[k]&&safeURL(c[k]);if(u)add(n,u)});
+  first.append(box);
+  if(c.breaking){clearInterval(tickerTimer);const el=$('tickerText');el.textContent=c.breaking;delete el.dataset.openArticle}
+  [['show_categories','#categorySections'],['show_trending','.trending-section'],['show_videos','#videoSection']].forEach(([k,q])=>{if(c[k]===false)document.querySelector(q).style.display='none'});
+ }catch(error){console.warn('Settings:',error)}
+}
 async function startSite(){
  if(!window.supabase){newsStatus.classList.remove('hidden');newsStatus.textContent='Supabase ntiyafungutse. Reba internet wongere ugerageze.';return}
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);supabaseClient=client;
  await Promise.allSettled([loadAdvertisements(client),loadNews(client)]);
+ await loadSettings(client);
 }
 startSite();
 })();
