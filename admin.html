@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="rw">
 <head>
@@ -92,6 +91,19 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <label for="newsBody">Inkuru yose *</label>
 <textarea id="newsBody" rows="9" required></textarea>
+
+
+<details style="margin-top:15px"><summary style="cursor:pointer;font-weight:bold">English (Icyongereza) — si ngombwa</summary>
+<label for="title_en">Umutwe</label><input id="title_en" maxlength="250">
+<label for="summary_en">Incamake</label><textarea id="summary_en" rows="3"></textarea>
+<label for="body_en">Inkuru yose</label><textarea id="body_en" rows="9"></textarea>
+</details>
+<details style="margin-top:15px"><summary style="cursor:pointer;font-weight:bold">Français (Igifaransa) — si ngombwa</summary>
+<label for="title_fr">Umutwe</label><input id="title_fr" maxlength="250">
+<label for="summary_fr">Incamake</label><textarea id="summary_fr" rows="3"></textarea>
+<label for="body_fr">Inkuru yose</label><textarea id="body_fr" rows="9"></textarea>
+</details>
+<p class="help">Ururimi rugaragara ari uko wujuje umutwe n'inkuru yarwo. Bitabaye ibyo, hagaragara Ikinyarwanda.</p>
 
 <label for="newsImageFile">Hitamo amafoto yo muri mudasobwa</label>
 <input id="newsImageFile" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif">
@@ -520,6 +532,7 @@ async function editNews(id) {
     $('category').value = article.category || 'amakuru';
     $('summary').value = article.summary || '';
     $('newsBody').value = article.body || '';
+    ['title_en','summary_en','body_en','title_fr','summary_fr','body_fr'].forEach(k => { $(k).value = article[k] || ''; });
     $('newsImage').value = article.image_url || '';
     $('newsImage').dataset.originalUrl = article.image_url || '';
     $('source').value = article.source || '';
@@ -606,6 +619,12 @@ async function saveNews(event) {
       source_url:$('sourceUrl').value.trim() || null,
       published:$('published').checked
     };
+
+    const existing = cachedNews.find(item => String(item.id) === String(editingId));
+    ['title_en','summary_en','body_en','title_fr','summary_fr','body_fr'].forEach(k => {
+      const value = $(k).value.trim();
+      if (value || (existing && k in existing)) article[k] = value || null;
+    });
 
     let result;
     if (editingId) {
@@ -704,7 +723,7 @@ async function loadNews() {
   $('newsList').textContent = 'Turimo kuzana inkuru...';
 
   const {data,error} = await client.from('news')
-    .select('id,title,category,summary,body,image_url,source,source_url,published,created_at')
+    .select('*')
     .order('created_at',{ascending:false});
 
   if (error) {
