@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="rw">
 <head>
@@ -176,6 +175,46 @@ body.dark-mode .breaking-item{background:#3b2027;border-color:#71313d}
 body.dark-mode .breaking-item a{color:#fff}
 @media(max-width:800px){.hero-grid,.news-layout{grid-template-columns:1fr}.side-stories{grid-template-columns:1fr 1fr;grid-template-rows:auto}.side-story{grid-template-columns:1fr}.side-story img{height:130px;min-height:130px}}
 @media(max-width:540px){.brand-row .container{align-items:flex-start;flex-direction:column}.search{width:100%}.side-stories,.news-grid,.video-grid{grid-template-columns:1fr}.featured{min-height:330px}.side-story{grid-template-columns:38% 1fr}.side-story img{height:100%;min-height:140px}.news-card img{height:210px}.advertisements-section{padding:9px}.ad-card{grid-template-columns:105px minmax(0,1fr);gap:9px;padding:8px}.ad-card img{height:80px}.ad-card h3{font-size:14px}.side-ad-section .ad-card img{height:120px}.article-related-grid{grid-template-columns:1fr}.article-actions button,.article-actions a{padding:8px 10px}.breaking-item{min-width:210px}}
+
+/* Isura nshya */
+:root{--light:#f4f5f7;--red:#c1121f;--navy:#0b1f36}
+body{background:#fff}
+.topbar{background:var(--navy);color:#cbd5e1}.topbar .container{align-items:center}
+.langs{display:flex;gap:4px}.langs button{background:none;border:1px solid #475569;color:#cbd5e1;border-radius:3px;padding:2px 9px;font-size:12px}.langs button.active{background:#fff;color:var(--navy);font-weight:bold}
+.brand-row{padding:16px 0}.brand-row .container{flex-direction:column;gap:12px}.brand{text-align:center}
+.brand h1,.section-heading h2,.featured h2,.side-story h3,.news-card h3,.article-view h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:0}
+.brand h1 span{color:var(--red)}
+.header-actions{justify-content:center}.admin-button{background:none;border:1px solid #cbd5e1;padding:8px 12px}
+.search input{border-radius:3px 0 0 3px}.search button{background:var(--navy);border-radius:0 3px 3px 0}
+nav{background:#fff;color:var(--navy);position:sticky;top:0;z-index:50;border-top:1px solid #ddd;border-bottom:3px solid var(--navy)}
+.nav-inner{justify-content:safe center}.nav-inner button{color:var(--navy);font-size:12px;text-transform:uppercase}
+.nav-inner button:hover,.nav-inner button.active{background:var(--navy);color:#fff}
+.ticker{background:#fef2f2;color:#172033;font-weight:normal}.ticker-label{background:var(--red)}
+#homeView{display:flex;flex-direction:column}#homeView>*{order:6;min-width:0}
+#breakingSection{display:none}
+#homeView>.section-heading,.hero-grid{order:1}#advertisementsSection{order:2;margin:24px 0 0}.news-layout{order:3;margin-top:26px}.trending-section{order:4}#videoSection{order:5}
+#homeView>.section-heading,.category-strip{display:none}
+.section-heading{border-top:3px solid var(--navy);padding-top:8px}.section-heading:after{display:none}
+.hero-grid{grid-template-columns:2fr 1fr;gap:24px;align-items:start}
+.featured{display:block;min-height:0;background:none;color:inherit;border-radius:0}.featured:after{display:none}
+.featured>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.featured-content{padding:12px 0}.featured h2{margin:6px 0}.featured p{color:var(--muted)}.featured .meta{color:var(--muted)}
+.pill{background:none;padding:0;color:var(--red);text-transform:uppercase}
+.hero-controls{display:none}
+.side-stories{display:block}
+.side-story{display:grid;grid-template-columns:110px 1fr;gap:12px;min-height:0;border-radius:0;background:none;border-bottom:1px solid #e5e7eb;padding-bottom:13px;margin-bottom:13px}
+.side-story img{height:80px;min-height:0}.side-story div{padding:0}.side-story h3{font-size:15px;margin:3px 0}
+.category-tag{color:var(--red)}
+.news-card{border-radius:0;box-shadow:none;background:none}.news-card-body{padding:10px 0}
+.sidebar-box{border-radius:0;border-top:3px solid var(--navy);padding:12px 0}.sidebar-box h3{border-bottom:0}
+aside>.sidebar-box:first-child,#sideAdSection3,#sideAdSection4{display:none}
+@media(min-width:900px){#trendingGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#trendingGrid p{display:none}#trendingGrid img{height:140px}}
+body.dark-mode{background:#101827}
+body.dark-mode nav,body.dark-mode .ticker{background:#1e293b;color:#f8fafc;border-color:#334155}
+body.dark-mode .nav-inner button,body.dark-mode .admin-button{color:#f8fafc}
+body.dark-mode .news-card,body.dark-mode .side-story,body.dark-mode .sidebar-box{background:none}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.side-story{grid-template-columns:110px 1fr}.side-story img{height:80px;min-height:0}}
+@media(max-width:540px){.brand-row .container{align-items:center}.brand h1{font-size:23px}.side-story{grid-template-columns:110px 1fr}.side-story img{height:80px;min-height:0}}
 </style>
 <script type="application/ld+json" id="organizationSchema">
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"ISANO KIGALI NEWS","description":"Amakuru agezweho mu Rwanda no ku isi.","inLanguage":"rw","url":"./"}
@@ -183,11 +222,11 @@ body.dark-mode .breaking-item a{color:#fff}
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
-<div class="topbar"><div class="container"><span>ISANO KIGALI NEWS — Amakuru yizewe</span><span id="today"></span></div></div>
+<div class="topbar"><div class="container"><span id="today"></span><span class="langs"><button type="button" data-lang="rw">RW</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></span></div></div>
 <header class="brand-row"><div class="container">
 <a class="brand" href="./"><h1>ISANO <span>KIGALI</span> NEWS</h1><p>Amakuru agezweho mu Rwanda no ku isi</p></a>
 <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Shakisha amakuru..." aria-label="Shakisha amakuru"><button type="submit">Shakisha</button></form>
-<div class="header-actions"><button type="button" id="darkModeButton" class="admin-button">🌙 Dark mode</button><a class="admin-button" href="admin.html">Admin</a></div>
+<div class="header-actions"><button type="button" id="darkModeButton" class="admin-button">🌙 Dark mode</button></div>
 </div></header>
 <nav><div class="container nav-inner">
 <button class="active" data-category="all">Amakuru yose</button><button data-category="amakuru">Amakuru</button><button data-category="ikoranabuhanga">Ikoranabuhanga</button><button data-category="uburezi">Uburezi</button><button data-category="ubuzima">Ubuzima</button><button data-category="imikino">Imikino</button><button data-category="imyidagaduro">Imyidagaduro</button><button data-category="ubucuruzi">Ubucuruzi</button><button data-category="amahanga">Amahanga</button>
@@ -232,8 +271,46 @@ body.dark-mode .breaking-item a{color:#fff}
 </section>
 <section id="articleView" class="article-view hidden"><button class="back-button" id="backButton">← Subira ku makuru</button><div id="articleContent"></div></section>
 </main>
-<footer><div class="container"><h2>ISANO KIGALI NEWS</h2><p>Amakuru agezweho mu Rwanda no ku isi.</p><p>© <span id="year"></span> ISANO KIGALI NEWS. Uburenganzira bwose burabitswe.</p><p><a href="admin.html">Admin</a></p></div></footer>
+<footer><div class="container"><h2>ISANO KIGALI NEWS</h2><p>Amakuru agezweho mu Rwanda no ku isi.</p><p>© <span id="year"></span> ISANO KIGALI NEWS. Uburenganzira bwose burabitswe.</p></div></footer>
 
+<script>
+(() => {
+'use strict';
+const T={"Amakuru yose": ["All news", "Toute l’actualité"], "Byose": ["All", "Tout"], "Amakuru": ["News", "Actualité"], "Ikoranabuhanga": ["Technology", "Technologie"], "Uburezi": ["Education", "Éducation"], "Ubuzima": ["Health", "Santé"], "Imikino": ["Sports", "Sports"], "Imyidagaduro": ["Entertainment", "Divertissement"], "Ubucuruzi": ["Business", "Économie"], "Amahanga": ["World", "Monde"], "Amakuru yo mu mahanga": ["World news", "Actualité mondiale"], "Amakuru agezweho mu Rwanda no ku isi": ["Latest news from Rwanda and the world", "L’actualité du Rwanda et du monde"], "Amakuru agezweho mu Rwanda no ku isi.": ["Latest news from Rwanda and the world.", "L’actualité du Rwanda et du monde."], "Shakisha amakuru...": ["Search news...", "Rechercher..."], "Shakisha": ["Search", "Chercher"], "🌙 Dark mode": ["🌙 Dark mode", "🌙 Mode sombre"], "☀️ Light mode": ["☀️ Light mode", "☀️ Mode clair"], "AMAKURU": ["NEWS", "INFOS"], "Turimo gutegura amakuru agezweho...": ["Loading the latest news...", "Chargement de l’actualité..."], "Kwamamaza": ["Advertisement", "Publicité"], "← Ibanza": ["← Previous", "← Précédent"], "Ikurikira →": ["Next →", "Suivant →"], "Itangazo": ["Advertisement", "Annonce"], "Reba itangazo": ["View ad", "Voir l’annonce"], "🔥 Amakuru akunzwe cyane": ["🔥 Trending", "🔥 Les plus populaires"], "▶ Amakuru ari muri Video": ["▶ Video news", "▶ Actualité en vidéo"], "Amakuru aheruka": ["Latest news", "Dernières nouvelles"], "Ibyavuye mu gushakisha": ["Search results", "Résultats de recherche"], "Turimo kuzana amakuru...": ["Loading news...", "Chargement..."], "Nyamuneka tegereza gato.": ["Please wait.", "Veuillez patienter."], "Reba andi makuru": ["Load more", "Voir plus"], "Ibyiciro": ["Categories", "Rubriques"], "Amakuru mashya": ["Recent news", "Nouveautés"], "Inkuru zasomwe cyane": ["Most read", "Les plus lus"], "Inkuru wabitse": ["Saved articles", "Articles enregistrés"], "Turimo kuyazana...": ["Loading...", "Chargement..."], "Turimo kuzana inkuru zasomwe cyane...": ["Loading...", "Chargement..."], "Nta nkuru urabika.": ["No saved articles.", "Aucun article enregistré."], "Inkuru zasomwe cyane zizagaragara hano.": ["Most read articles will appear here.", "Les articles les plus lus apparaîtront ici."], "Nta nkuru zirakunzwe kugeza ubu.": ["No trending articles yet.", "Aucun article populaire pour le moment."], "Amakuru arategurwa": ["News coming soon", "Actualité bientôt disponible"], "Inkuru zatangajwe zizagaragara hano.": ["Published articles will appear here.", "Les articles publiés apparaîtront ici."], "← Subira ku makuru": ["← Back to news", "← Retour aux actualités"], "Uburenganzira bwose burabitswe.": ["All rights reserved.", "Tous droits réservés."], "🤍 Kunda iyi nkuru": ["🤍 Like", "🤍 J’aime"], "❤️ Wakunze iyi nkuru": ["❤️ Liked", "❤️ Aimé"], "🔖 Bika iyi nkuru": ["🔖 Save", "🔖 Enregistrer"], "✅ Wabitse iyi nkuru": ["✅ Saved", "✅ Enregistré"], "▶ REBA VIDEO": ["▶ WATCH VIDEO", "▶ REGARDER"], "📤 Sangiza": ["📤 Share", "📤 Partager"], "📋 Koporora link": ["📋 Copy link", "📋 Copier le lien"], "Izindi nkuru wakunda": ["You may also like", "À lire aussi"], "Ibitekerezo by'abasomyi": ["Readers’ comments", "Commentaires"], "Turimo kuzana ibitekerezo...": ["Loading comments...", "Chargement des commentaires..."], "Amazina yawe": ["Your name", "Votre nom"], "Andika igitekerezo cyawe...": ["Write your comment...", "Écrivez votre commentaire..."], "Ohereza igitekerezo": ["Send comment", "Envoyer"], "Ohereza...": ["Sending...", "Envoi..."], "Igitekerezo cyawe kizagaragara nyuma yo kwemezwa n'ubuyobozi bwa ISANO KIGALI NEWS.": ["Your comment will appear after approval.", "Votre commentaire apparaîtra après validation."], "Nta bitekerezo byemejwe biratangazwa kuri iyi nkuru. Ba uwa mbere utanga igitekerezo.": ["No comments yet. Be the first.", "Pas encore de commentaires. Soyez le premier."], "Ibitekerezo ntibyashoboye kuzana ubu. Ongera ugerageze nyuma.": ["Comments could not be loaded.", "Impossible de charger les commentaires."], "Nta makuru mashya arahari.": ["No recent news.", "Aucune nouvelle récente."], "Nta nkuru yatangajwe ibonetse. Reba niba inkuru muri Admin zashyizwe ahagaragara.": ["No published articles yet.", "Aucun article publié."], "Nta nkuru ibonetse muri iki cyiciro cyangwa ijyanye n’ijambo washakishije.": ["No articles found.", "Aucun article trouvé."], "Ntibyashobokaga kuzana amakuru.": ["Could not load the news.", "Impossible de charger l’actualité."], "Ntibyakunze kuzana amakuru muri Supabase. Reba internet, Supabase URL/key na RLS.": ["Could not load the news. Check your connection.", "Impossible de charger l’actualité. Vérifiez votre connexion."], "Nta nkuru nshya zatangajwe kugeza ubu.": ["No news yet.", "Pas encore de nouvelles."], "Nta bisobanuro birambuye byashyizweho.": ["No details.", "Aucun détail."], "Soma inkuru": ["Read more", "Lire"], "Link y’iyi nkuru yakoporowe.": ["Link copied.", "Lien copié."], "Link y’iyi nkuru yakoporowe neza!": ["Link copied!", "Lien copié !"], "Like ntiyabashije kubikwa. Ongera ugerageze.": ["Your like was not saved. Try again.", "Échec. Réessayez."], "Uzuza amazina n’igitekerezo cyawe.": ["Enter your name and comment.", "Saisissez votre nom et commentaire."], "Urakoze! Igitekerezo cyawe cyakiriwe. Kizagaragara nyuma yo kwemezwa.": ["Thank you! Your comment will appear after approval.", "Merci ! Votre commentaire apparaîtra après validation."]};
+let lang='rw';
+try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('isano_lang')||'rw'}catch(e){}
+if(lang!=='en'&&lang!=='fr')lang='rw';
+const n=lang==='en'?0:1;
+const t=s=>lang==='rw'?s:(T[s]?T[s][n]:s);
+const rules=[[/basomye/g,['views','vues']],[/^⏱ Igihe cyo gusoma: iminota (\d+)$/,['⏱ $1 min read','⏱ $1 min de lecture']],[/ · Inkomoko: /,[' · Source: ',' · Source : ']],[/^Inkomoko: $/,['Source: ','Source : ']],[/^Itariki ntizwi$/,['Unknown date','Date inconnue']]];
+const days=['Ku cyumweru','Kuwa Mbere','Kuwa Kabiri','Kuwa Gatatu','Kuwa Kane','Kuwa Gatanu','Kuwa Gatandatu'];
+const months=['Mutarama','Gashyantare','Werurwe','Mata','Gicurasi','Kamena','Nyakanga','Kanama','Nzeri','Ukwakira','Ugushyingo','Ukuboza'];
+const rwDate=(d,full)=>(full?days[d.getDay()]+', ':'')+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+window.ISANO={rwDate,lang,t,locale:{rw:'rw-RW',en:'en-GB',fr:'fr-FR'}[lang]};
+document.documentElement.lang=lang;
+function text(node){
+ const p=node.parentElement;if(!p||p.closest('script,style,.article-body,.comment-item'))return;
+ const raw=node.nodeValue,key=raw.trim();if(!key)return;
+ let out=t(key);
+ if(out===key)rules.forEach(([re,v])=>{out=out.replace(re,v[n])});
+ if(out!==key)node.nodeValue=raw.replace(key,()=>out);
+}
+function walk(root){
+ if(root.nodeType===3)return text(root);
+ if(root.nodeType!==1)return;
+ [root,...root.querySelectorAll('[placeholder]')].forEach(e=>{const v=e.getAttribute('placeholder');if(v&&T[v])e.setAttribute('placeholder',t(v))});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))text(x);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>{
+ b.classList.toggle('active',b.dataset.lang===lang);
+ b.onclick=()=>{try{localStorage.setItem('isano_lang',b.dataset.lang)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(!u.href.includes('?')&&b.dataset.lang===lang)return;try{localStorage.getItem('isano_lang')}catch(e){u.searchParams.set('lang',b.dataset.lang)}location.href=u.href};
+});
+if(lang!=='rw'){
+ walk(document.body);
+ new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true});
+}
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -245,7 +322,7 @@ const featured=$('featured'),sideStories=$('sideStories'),newsGrid=$('newsGrid')
 const categories={all:'Amakuru yose',amakuru:'Amakuru',ikoranabuhanga:'Ikoranabuhanga',uburezi:'Uburezi',ubuzima:'Ubuzima',imikino:'Imikino',imyidagaduro:'Imyidagaduro',ubucuruzi:'Ubucuruzi',amahanga:'Amakuru yo mu mahanga'};
 let supabaseClient=null,allNews=[],filteredNews=[],activeCategory='all',searchTerm='',visibleCount=8,featuredIndex=0,carouselTimer=null,adItems=[],adIndex=0,adTimer=null,articleFontSize=17,readingScrollHandler=null;
 
-$('today').textContent=new Intl.DateTimeFormat('rw-RW',{dateStyle:'full'}).format(new Date());
+$('today').textContent=ISANO.lang==='rw'?ISANO.rwDate(new Date(),true):new Intl.DateTimeFormat(ISANO.locale,{dateStyle:'full'}).format(new Date());
 $('year').textContent=new Date().getFullYear();
 
 function normalizeCategory(value){
@@ -255,7 +332,7 @@ function normalizeCategory(value){
 }
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function safeURL(value){if(!value)return '';try{const url=new URL(String(value),window.location.href);return ['https:','http:'].includes(url.protocol)?url.href:''}catch{return ''}}
-function dateText(value){if(!value)return 'Itariki ntizwi';const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Itariki ntizwi';return new Intl.DateTimeFormat('rw-RW',{year:'numeric',month:'short',day:'numeric'}).format(date)}
+function dateText(value){if(!value)return 'Itariki ntizwi';const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Itariki ntizwi';return ISANO.lang==='rw'?ISANO.rwDate(date):new Intl.DateTimeFormat(ISANO.locale,{year:'numeric',month:'short',day:'numeric'}).format(date)}
 function imageMarkup(url,title,priority=false){
  const safe=safeURL(url);
  const fallback='https://placehold.co/800x450/123b70/ffffff?text=ISANO+KIGALI+NEWS';
@@ -298,7 +375,7 @@ function updateSEO(item){
  if(schema)schema.remove();
  if(item){
   schema=document.createElement('script');schema.type='application/ld+json';schema.id='dynamicArticleSchema';
-  const data={'@context':'https://schema.org','@type':'NewsArticle','headline':item.title,'description':description,'datePublished':item.created_at||undefined,'image':safeURL(item.image_url)||undefined,'articleSection':categoryName(item.category),'inLanguage':'rw','publisher':{'@type':'Organization','name':'ISANO KIGALI NEWS'}};
+  const data={'@context':'https://schema.org','@type':'NewsArticle','headline':item.title,'description':description,'datePublished':item.created_at||undefined,'image':safeURL(item.image_url)||undefined,'articleSection':categoryName(item.category),'inLanguage':ISANO.lang,'publisher':{'@type':'Organization','name':'ISANO KIGALI NEWS'}};
   schema.textContent=JSON.stringify(data);document.head.appendChild(schema);
  }
 }
@@ -330,7 +407,7 @@ function renderFeatured(){
  featuredIndex=(featuredIndex+allNews.length)%allNews.length;
  const item=allNews[featuredIndex];
  featured.innerHTML=`${imageMarkup(item.image_url,item.title,true)}<div class="featured-content"><span class="pill">${escapeHTML(categoryName(item.category))}</span><h2><a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h2><p>${escapeHTML(storySummary(item))}</p><div class="meta">${escapeHTML(dateText(item.created_at))}</div><div class="hero-controls"><button type="button" id="previousFeature">← Ibanza</button><button type="button" id="nextFeature">Ikurikira →</button><button type="button" data-open-article="${escapeHTML(item.id)}">Soma inkuru</button></div></div>`;
- const side=allNews.filter((_,i)=>i!==featuredIndex).slice(0,2);
+ const side=allNews.filter((_,i)=>i!==featuredIndex).slice(0,4);
  sideStories.innerHTML=side.map(item=>`<article class="side-story"><a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">${imageMarkup(item.image_url,item.title)}</a><div><span class="category-tag">${escapeHTML(categoryName(item.category))}</span><h3><a href="${articleURL(item)}" data-open-article="${escapeHTML(item.id)}">${escapeHTML(item.title)}</a></h3><div class="meta">${escapeHTML(dateText(item.created_at))}</div></div></article>`).join('');
  $('previousFeature').onclick=()=>{featuredIndex=(featuredIndex-1+allNews.length)%allNews.length;renderFeatured()};
  $('nextFeature').onclick=()=>{featuredIndex=(featuredIndex+1)%allNews.length;renderFeatured()};
@@ -432,7 +509,7 @@ async function toggleArticleLike(item){
   if(nextLiked)liked.push(id);else{const index=liked.indexOf(id);if(index!==-1)liked.splice(index,1)}
   updateSavedList('isano_liked_articles',liked);item.likes_count=Number(data);updateArticleStats(item);
   if(button)button.textContent=nextLiked?'❤️ Wakunze iyi nkuru':'🤍 Kunda iyi nkuru';
- }catch(error){console.error('Like error:',error);alert('Like ntiyabashije kubikwa. Ongera ugerageze.')}
+ }catch(error){console.error('Like error:',error);alert(ISANO.t('Like ntiyabashije kubikwa. Ongera ugerageze.'))}
  finally{if(button)button.disabled=false}
 }
 function toggleBookmark(item){
@@ -512,11 +589,11 @@ function openArticle(id,updateHistory=true){
  $('nativeShareButton').addEventListener('click',async()=>{
   try{
    if(navigator.share){await navigator.share({title:item.title,text:item.summary||item.title,url:shareLink});await recordShare(item,'native')}
-   else{await navigator.clipboard.writeText(shareLink);await recordShare(item,'copy');alert('Link y’iyi nkuru yakoporowe.')}
+   else{await navigator.clipboard.writeText(shareLink);await recordShare(item,'copy');alert(ISANO.t('Link y’iyi nkuru yakoporowe.'))}
   }catch(error){if(error&&error.name!=='AbortError')console.error('Share error:',error)}
  });
  $('copyArticleLink').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(shareLink);await recordShare(item,'copy');alert('Link y’iyi nkuru yakoporowe neza!')}
+  try{await navigator.clipboard.writeText(shareLink);await recordShare(item,'copy');alert(ISANO.t('Link y’iyi nkuru yakoporowe neza!'))}
   catch{prompt('Koporora link y’iyi nkuru:',shareLink)}
  });
  document.querySelectorAll('.article-actions a').forEach(link=>link.addEventListener('click',()=>{
@@ -537,13 +614,13 @@ async function loadArticleComments(item){
 async function submitArticleComment(event){
  event.preventDefault();
  const name=$('commentName').value.trim(),content=$('commentText').value.trim(),articleId=new URLSearchParams(window.location.search).get('id');
- if(!name||!content||!articleId){alert('Uzuza amazina n’igitekerezo cyawe.');return}
+ if(!name||!content||!articleId){alert(ISANO.t('Uzuza amazina n’igitekerezo cyawe.'));return}
  if(!supabaseClient){alert('Ntibishobotse kohereza igitekerezo ubu. Ongera ugerageze.');return}
  const submitButton=$('commentForm').querySelector('button[type="submit"]');submitButton.disabled=true;submitButton.textContent='Ohereza...';
  try{
   const {error}=await supabaseClient.from('comments').insert({news_id:String(articleId),name,content,status:'pending'});
   if(error)throw error;
-  $('commentForm').reset();alert('Urakoze! Igitekerezo cyawe cyakiriwe. Kizagaragara nyuma yo kwemezwa.');
+  $('commentForm').reset();alert(ISANO.t('Urakoze! Igitekerezo cyawe cyakiriwe. Kizagaragara nyuma yo kwemezwa.'));
  }catch(error){console.error('Comment submit error:',error);alert('Igitekerezo nticyoherejwe. Reba niba comments table iri muri Supabase.')}
  finally{submitButton.disabled=false;submitButton.textContent='Ohereza igitekerezo'}
 }
@@ -581,8 +658,15 @@ function startCarousel(){
 }
 async function loadNews(client){
  try{
-  const {data,error}=await client.from('news').select('id,title,category,summary,body,image_url,source,source_url,published,created_at,views,likes_count,shares_count').eq('published',true).order('created_at',{ascending:false}).limit(200);
+  const fields='id,title,category,summary,body,image_url,source,source_url,published,created_at,views,likes_count,shares_count';
+  const query=list=>client.from('news').select(list).eq('published',true).order('created_at',{ascending:false}).limit(200);
+  const L=ISANO.lang;
+  let {data,error}=await query(L==='rw'?fields:`${fields},title_${L},summary_${L},body_${L}`);
+  if(error&&L!=='rw')({data,error}=await query(fields));
   if(error)throw error;
+  if(L!=='rw')(data||[]).forEach(item=>{
+   if(item['title_'+L]&&item['body_'+L]){item.title=item['title_'+L];item.body=item['body_'+L];item.summary=item['summary_'+L]||''}
+  });
   allNews=(data||[]).filter(item=>item.title);
   $('tickerText').textContent=allNews[0]?allNews[0].title:'Nta nkuru nshya zatangajwe kugeza ubu.';
   renderFeatured();renderBreaking();renderTrending();renderVideos();renderRecent();updateMostRead();updateBookmarksDisplay();applyFilters();startCarousel();
