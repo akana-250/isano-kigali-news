@@ -16,10 +16,31 @@ const swap=s=>pageLink&&typeof s==='string'?s.split(longLink).join(pageLink):s;
 if(navigator.share){ const share=navigator.share.bind(navigator); navigator.share=d=>share({...d,url:swap(d.url)}); }
 if(navigator.clipboard){ const write=navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText=s=>write(swap(s)); }
 
+/* amafoto y'inyongera y'inkuru (admin iyabika muri news_images) */
+async function gallery(id){
+  try{
+    const r=await fetch(API+'_images?select=image_url&news_id=eq.'+encodeURIComponent(id)+'&order=sort_order.asc',{headers:{apikey:KEY}});
+    if(!r.ok){ console.warn('news_images',r.status); return; }
+    const main=box.querySelector(':scope > img');
+    const urls=(await r.json()).map(x=>x.image_url).filter(u=>/^https?:/.test(u||'')&&(!main||u!==main.src));
+    if(!urls.length||!main||currentId()!==id||box.querySelector('.story-photos')) return;
+    const grid=document.createElement('div'); grid.className='story-photos';
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 16px';
+    urls.forEach(u=>{
+      const a=document.createElement('a'), img=document.createElement('img');
+      a.href=u; a.target='_blank'; a.rel='noopener';
+      img.src=u; img.alt=box.querySelector('h1')?.textContent||''; img.loading='lazy';
+      img.style.cssText='width:100%;height:130px;object-fit:cover;margin:0';
+      a.append(img); grid.append(a);
+    });
+    main.after(grid);
+  }catch(e){ console.warn(e); }
+}
 async function enhance(){
   const id=currentId(), h1=box.querySelector('h1');
   if(!id||!h1||h1.dataset.done) return;
   h1.dataset.done='1'; pageLink='';
+  gallery(id);
   const comments=box.querySelector('#commentsSection'), actions=box.querySelector('.article-actions');
   if(comments&&actions) actions.after(comments);
   const line=document.createElement('p'); line.style.cssText='margin:4px 0;font-weight:bold';
