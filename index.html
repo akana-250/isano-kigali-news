@@ -191,6 +191,23 @@ footer .about{white-space:pre-wrap}footer .contact a,footer .contact span{displa
 <nav><div class="container nav-inner">
 <button class="active" data-category="all">Amakuru yose</button><button data-category="amakuru">Amakuru</button><button data-category="ikoranabuhanga">Ikoranabuhanga</button><button data-category="uburezi">Uburezi</button><button data-category="ubuzima">Ubuzima</button><button data-category="imikino">Imikino</button><button data-category="imyidagaduro">Imyidagaduro</button><button data-category="ubucuruzi">Ubucuruzi</button><button data-category="amahanga">Amahanga</button>
 </div></nav>
+<script>
+function paintBrand(c){
+ const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
+ let css='';
+ if(hex(c.color_main))css+=':root{--navy:'+c.color_main+'}body:not(.dark-mode){--head:'+c.color_main+'}';
+ if(hex(c.color_accent))css+=':root{--brand:'+c.color_accent+'}';
+ let tag=document.getElementById('brandColors');
+ if(!tag){tag=document.createElement('style');tag.id='brandColors';document.head.appendChild(tag)}
+ tag.textContent=css;
+ if(c.site_name){
+  const h=document.querySelector('.brand h1');h.textContent='';
+  c.site_name.trim().split(/\s+/).forEach((word,i)=>{const part=document.createElement(i===1?'span':'b');part.textContent=word;h.append(part,' ')});
+ }
+ if(c.tagline)document.querySelector('.brand p').textContent=c.tagline;
+}
+try{const saved=JSON.parse(localStorage.getItem('isano_brand'));if(saved)paintBrand(saved)}catch(e){}
+</script>
 <div class="ticker"><div class="container"><span class="ticker-label">AMAKURU</span><span id="tickerText">Turimo gutegura amakuru agezweho...</span></div></div>
 <main class="container">
 <section id="homeView">
@@ -400,10 +417,10 @@ function renderSections(){
   return `<section><div class="section-heading"><h2>${escapeHTML(categories[key])}</h2><button type="button" class="more" data-category="${key}">Byose →</button></div><div class="news-grid">${items.map(storyCard).join('')}</div></section>`;
  }).join('');
 }
-let tickerTimer=null,tickerIndex=0;
+let tickerTimer=null,tickerIndex=0,fixedTicker=false;
 function startTicker(){
  const box=$('tickerText'),items=allNews.slice(0,5);
- if(!items.length)return;
+ if(!items.length||fixedTicker)return;
  const show=()=>{const item=items[tickerIndex%items.length];box.textContent=item.title;box.dataset.openArticle=item.id};
  show();clearInterval(tickerTimer);tickerTimer=setInterval(()=>{tickerIndex++;show()},5000);
 }
@@ -651,7 +668,7 @@ async function loadNews(client){
    if(item['title_'+L]&&item['body_'+L]){item.title=item['title_'+L];item.body=item['body_'+L];item.summary=item['summary_'+L]||''}
   });
   allNews=(data||[]).filter(item=>item.title);
-  $('tickerText').textContent=allNews[0]?allNews[0].title:'Nta nkuru nshya zatangajwe kugeza ubu.';
+  if(!fixedTicker)$('tickerText').textContent=allNews[0]?allNews[0].title:'Nta nkuru nshya zatangajwe kugeza ubu.';
   renderFeatured();renderBreaking();renderTrending();renderSections();startTicker();renderVideos();renderRecent();updateMostRead();updateBookmarksDisplay();applyFilters();startCarousel();
   const articleId=new URLSearchParams(window.location.search).get('id');
   if(articleId)openArticle(articleId,false);
@@ -710,15 +727,11 @@ async function loadSettings(client){
  try{
   const {data,error}=await client.from('site_settings').select('data').eq('id',1).maybeSingle();
   if(error||!data)return;
-  const c=data.data||{},root=document.documentElement.style,hex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
-  if(hex(c.color_main)){root.setProperty('--navy',c.color_main);if(!document.body.classList.contains('dark-mode'))document.body.style.setProperty('--head',c.color_main)}
-  if(hex(c.color_accent))root.setProperty('--brand',c.color_accent);
-  if(c.site_name){
-   const h=document.querySelector('.brand h1'),w=c.site_name.trim().split(/\s+/);h.textContent='';
-   w.forEach((word,i)=>{const span=document.createElement(i===1?'span':'b');span.textContent=word;h.append(span,' ')});
-   document.querySelector('footer h2').textContent=c.site_name;
-  }
-  if(c.tagline){document.querySelector('.brand p').textContent=c.tagline;document.querySelector('footer h2+p').textContent=c.tagline}
+  const c=data.data||{};
+  paintBrand(c);
+  try{localStorage.setItem('isano_brand',JSON.stringify({color_main:c.color_main,color_accent:c.color_accent,site_name:c.site_name,tagline:c.tagline}))}catch(e){}
+  if(c.site_name)document.querySelector('footer h2').textContent=c.site_name;
+  if(c.tagline)document.querySelector('footer h2+p').textContent=c.tagline;
   const first=document.querySelector('footer .container>div');
   if(c.about){const p=document.createElement('p');p.className='about';p.textContent=c.about;first.append(p)}
   const box=document.createElement('p');box.className='contact';
@@ -728,15 +741,14 @@ async function loadSettings(client){
   if(c.address)add('📍 '+c.address);
   [['whatsapp','WhatsApp'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube']].forEach(([k,n])=>{const u=c[k]&&safeURL(c[k]);if(u)add(n,u)});
   first.append(box);
-  if(c.breaking){clearInterval(tickerTimer);const el=$('tickerText');el.textContent=c.breaking;delete el.dataset.openArticle}
+  if(c.breaking){fixedTicker=true;clearInterval(tickerTimer);const el=$('tickerText');el.textContent=c.breaking;delete el.dataset.openArticle}
   [['show_categories','#categorySections'],['show_trending','.trending-section'],['show_videos','#videoSection']].forEach(([k,q])=>{if(c[k]===false)document.querySelector(q).style.display='none'});
  }catch(error){console.warn('Settings:',error)}
 }
 async function startSite(){
  if(!window.supabase){newsStatus.classList.remove('hidden');newsStatus.textContent='Supabase ntiyafungutse. Reba internet wongere ugerageze.';return}
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);supabaseClient=client;
- await Promise.allSettled([loadAdvertisements(client),loadNews(client)]);
- await loadSettings(client);
+ await Promise.allSettled([loadSettings(client),loadAdvertisements(client),loadNews(client)]);
 }
 startSite();
 })();
