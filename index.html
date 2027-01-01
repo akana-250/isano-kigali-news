@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="ISANO KIGALI NEWS | Amakuru agezweho">
 <meta name="twitter:description" content="Amakuru agezweho mu Rwanda no ku isi.">
 <link rel="preconnect" href="https://vnsgstwbsdqnyeqzuhyn.supabase.co">
-<link rel="canonical" href="./">
+
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8649337888774418" crossorigin="anonymous"></script>
 <title>ISANO KIGALI NEWS | Amakuru agezweho</title>
 <style>
@@ -238,7 +238,7 @@ try{const saved=JSON.parse(localStorage.getItem('isano_brand'));if(saved)paintBr
 <div class="news-layout"><section><div class="section-heading"><h2 id="newsHeading">Amakuru aheruka</h2></div><div id="newsStatus" class="status">Turimo kuzana amakuru...</div><div id="newsGrid" class="news-grid"></div><button id="loadMore" class="load-more hidden">Reba andi makuru</button></section>
 <aside>
 <div class="sidebar-box"><h3>Ibyiciro</h3>
-<a class="side-link" href="#" data-category="amakuru">Amakuru</a><a class="side-link" href="#" data-category="ikoranabuhanga">Ikoranabuhanga</a><a class="side-link" href="#" data-category="uburezi">Uburezi</a><a class="side-link" href="#" data-category="ubuzima">Ubuzima</a><a class="side-link" href="#" data-category="imikino">Imikino</a><a class="side-link" href="#" data-category="imyidagaduro">Imyidagaduro</a><a class="side-link" href="#" data-category="ubucuruzi">Ubucuruzi</a><a class="side-link" href="#" data-category="amahanga">Amahanga</a></div>
+<a class="side-link" href="?cat=amakuru" data-category="amakuru">Amakuru</a><a class="side-link" href="?cat=ikoranabuhanga" data-category="ikoranabuhanga">Ikoranabuhanga</a><a class="side-link" href="?cat=uburezi" data-category="uburezi">Uburezi</a><a class="side-link" href="?cat=ubuzima" data-category="ubuzima">Ubuzima</a><a class="side-link" href="?cat=imikino" data-category="imikino">Imikino</a><a class="side-link" href="?cat=imyidagaduro" data-category="imyidagaduro">Imyidagaduro</a><a class="side-link" href="?cat=ubucuruzi" data-category="ubucuruzi">Ubucuruzi</a><a class="side-link" href="?cat=amahanga" data-category="amahanga">Amahanga</a></div>
 <section id="sideAdSection1" class="advertisements-section side-ad-section hidden"><div class="section-heading"><h2>Kwamamaza</h2></div><div id="sideAdGrid1" class="advertisements-grid"></div></section>
 <section id="sideAdSection2" class="advertisements-section side-ad-section hidden"><div class="section-heading"><h2>Kwamamaza</h2></div><div id="sideAdGrid2" class="advertisements-grid"></div></section>
 <section id="sideAdSection3" class="advertisements-section side-ad-section hidden"><div class="section-heading"><h2>Kwamamaza</h2></div><div id="sideAdGrid3" class="advertisements-grid"></div></section>
@@ -252,8 +252,8 @@ try{const saved=JSON.parse(localStorage.getItem('isano_brand'));if(saved)paintBr
 </main>
 <footer><div class="container">
 <div><h2>ISANO KIGALI NEWS</h2><p>Amakuru agezweho mu Rwanda no ku isi.</p></div>
-<div><h3>Ibyiciro</h3><a href="#" data-category="amakuru">Amakuru</a><a href="#" data-category="imikino">Imikino</a><a href="#" data-category="ubuzima">Ubuzima</a><a href="#" data-category="uburezi">Uburezi</a><a href="#" data-category="ubucuruzi">Ubucuruzi</a></div>
-<div><h3>Ubuyobozi</h3><a href="admin.html">Admin</a><a href="#" id="toTop">Subira hejuru ↑</a></div>
+<div><h3>Ibyiciro</h3><a href="?cat=amakuru" data-category="amakuru">Amakuru</a><a href="?cat=imikino" data-category="imikino">Imikino</a><a href="?cat=ubuzima" data-category="ubuzima">Ubuzima</a><a href="?cat=uburezi" data-category="uburezi">Uburezi</a><a href="?cat=ubucuruzi" data-category="ubucuruzi">Ubucuruzi</a></div>
+<div><h3>Urubuga</h3><a href="about.html">Abo turi bo</a><a href="contact.html">Twandikire</a><a href="privacy.html">Politiki y’ibanga</a><a href="#" id="toTop">Subira hejuru ↑</a></div>
 <p class="copy">© <span id="year"></span> ISANO KIGALI NEWS. <span>Uburenganzira bwose burabitswe.</span></p>
 </div></footer>
 </div>
@@ -541,8 +541,17 @@ function setupReadingProgress(){
  };
  window.addEventListener('scroll',readingScrollHandler,{passive:true});readingScrollHandler();
 }
-function openArticle(id,updateHistory=true){
- const item=allNews.find(article=>String(article.id)===String(id));if(!item)return;
+async function getFullArticle(id){
+ const item=allNews.find(a=>String(a.id)===String(id));
+ if(item&&item.body!==undefined)return item;
+ const {data,error}=await supabaseClient.from('news').select('*').eq('id',id).eq('published',true).maybeSingle();
+ if(error||!data){console.error(error);return item||null}
+ const L=ISANO.lang;
+ if(L!=='rw'&&data['title_'+L]&&data['body_'+L]){data.title=data['title_'+L];data.body=data['body_'+L];data.summary=data['summary_'+L]||''}
+ return item?Object.assign(item,data):data;
+}
+async function openArticle(id,updateHistory=true){
+ const item=await getFullArticle(id);if(!item)return;
  $('homeView').classList.add('hidden');$('articleView').classList.remove('hidden');
  const sourceUrl=safeURL(item.source_url),shareUrl=new URL(window.location.href);
  shareUrl.search='';shareUrl.hash='';shareUrl.searchParams.set('id',item.id);
@@ -658,20 +667,21 @@ function startCarousel(){
 }
 async function loadNews(client){
  try{
-  const fields='id,title,category,summary,body,image_url,source,source_url,published,created_at,views,likes_count,shares_count';
-  const query=list=>client.from('news').select(list).eq('published',true).order('created_at',{ascending:false}).limit(200);
+  const fields='id,title,category,summary,image_url,source,source_url,published,created_at,views,likes_count,shares_count';
+  const query=list=>client.from('news').select(list).eq('published',true).order('created_at',{ascending:false}).limit(60);
   const L=ISANO.lang;
-  let {data,error}=await query(L==='rw'?fields:`${fields},title_${L},summary_${L},body_${L}`);
+  let {data,error}=await query(L==='rw'?fields:`${fields},title_${L},summary_${L}`);
   if(error&&L!=='rw')({data,error}=await query(fields));
   if(error)throw error;
   if(L!=='rw')(data||[]).forEach(item=>{
-   if(item['title_'+L]&&item['body_'+L]){item.title=item['title_'+L];item.body=item['body_'+L];item.summary=item['summary_'+L]||''}
+   if(item['title_'+L]){item.title=item['title_'+L];item.summary=item['summary_'+L]||item.summary}
   });
   allNews=(data||[]).filter(item=>item.title);
   if(!fixedTicker)$('tickerText').textContent=allNews[0]?allNews[0].title:'Nta nkuru nshya zatangajwe kugeza ubu.';
   renderFeatured();renderBreaking();renderTrending();renderSections();startTicker();renderVideos();renderRecent();updateMostRead();updateBookmarksDisplay();applyFilters();startCarousel();
   const articleId=new URLSearchParams(window.location.search).get('id');
   if(articleId)openArticle(articleId,false);
+  else{const cat=new URLSearchParams(location.search).get('cat');if(cat)showCategory(cat)}
  }catch(error){
   console.error('Supabase news error:',error);
   newsStatus.classList.remove('hidden');
@@ -753,5 +763,6 @@ async function startSite(){
 startSite();
 })();
 </script>
+<script src="extra.js"></script>
 </body>
 </html>
