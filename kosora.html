@@ -2,10 +2,7 @@
 <html lang="rw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kosora index.html</title>
 <style>:root{color-scheme:light dark}body{font:17px/1.6 Arial,sans-serif;max-width:560px;margin:auto;padding:24px;background:Canvas;color:CanvasText}a{display:inline-block;margin-top:12px;font-weight:bold}</style></head><body>
 <h1>Kosora index.html</h1>
-<p>1. Shyira (paste) <b>code yose</b> ya index.html hano:</p><textarea id="in" rows="8" style="width:100%"></textarea>
-<p><button id="go">2. Kosora code</button></p><p id="msg"></p>
-<textarea id="res" rows="8" style="width:100%" readonly></textarea>
-<p><button id="copy">3. Koporora code nshya yose</button></p>
+<p id="msg">Tegereza...</p><p><a id="dl" hidden style="font-size:22px">⬇ Kuramo index.html ikosoye</a></p>
 <script id="patch">
 function patch(s){
  if(s.includes('getFullArticle'))throw 'Iyi dosiye yamaze gukosorwa.';
@@ -44,7 +41,8 @@ async function openArticle(id,updateHistory=true){
 }
 </script>
 <script>
-const g=id=>document.getElementById(id);
-g('go').onclick=()=>{g('res').value='';try{g('res').value=patch(g('in').value);g('msg').textContent='Byakunze. Koporora code nshya.'}catch(err){g('msg').textContent=String(err)+' Nta cyahindutse.'}};
-g('copy').onclick=()=>{if(!g('res').value)return;g('res').select();document.execCommand('copy');g('msg').textContent='Code yakoporowe.'};
+(async()=>{const m=document.getElementById('msg'),d=document.getElementById('dl');
+try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 'Sinashoboye kubona index.html.';
+d.href=URL.createObjectURL(new Blob([patch(await r.text())],{type:'text/html'}));d.download='index.html';d.hidden=false;m.textContent='Byakunze. Kanda hasi.'}
+catch(e){m.textContent=String(e)+' Nta cyahindutse.'}})();
 </script></body></html>
